@@ -1,0 +1,71 @@
+{
+  "id": "victim_female",
+  "name": "The victim (a woman)",
+  "role": "Lady Margaret Hale",
+  "note": "A woman in her late fifties in an evening suit, lying on her back where she fell.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.74,
+    "muscle": 0.35,
+    "weight": 0.5,
+    "proportions": 0.6,
+    "height": 0.45,
+    "cupsize": 0.5,
+    "firmness": 0.45,
+    "race": {
+      "caucasian": 0.95,
+      "african": 0.025,
+      "asian": 0.025
+    }
+  },
+  "rig": "game_engine",
+  "eyes": "eyes/low-poly/low-poly.mhclo",
+  "eyelashes": "eyelashes/eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth/teeth_base/teeth_base.mhclo",
+  "tongue": "tongue/tongue01/tongue01.mhclo",
+  "skin": "skins/old_caucasian_female/old_caucasian_female.mhmat",
+  "eyebrows": "eyebrows/eyebrow001/eyebrow001.mhclo",
+  "hair": "hair/bob02/bob02.mhclo",
+  "clothes": [
+    "clothes/female_elegantsuit01/female_elegantsuit01.mhclo",
+    "clothes/shoes03/shoes03.mhclo"
+  ],
+  "targets": [],
+  "tints": {
+    "elegantsuit": {
+      "multiply": [
+        0.32,
+        0.12,
+        0.16
+      ]
+    },
+    "bob02": {
+      "grey": 0.95,
+      "multiply": [
+        0.92,
+        0.92,
+        0.95
+      ]
+    },
+    "shoes03": {
+      "multiply": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "human": {
+      "multiply": [
+        0.86,
+        0.86,
+        0.9
+      ]
+    }
+  },
+  "eye_colour": "grey",
+  "pose": {
+    "head_turn": -0.45,
+    "knee": 0.45,
+    "arm_out": 0.35
+  }
+}

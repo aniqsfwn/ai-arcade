@@ -1,0 +1,567 @@
+{
+  "id": "ada",
+  "name": "Ada Quill",
+  "role": "professor",
+  "note": "60s, calm professor. Compact, upright, A-line. Silver hair swept back to a high bun with a pencil through it, round gold glasses, thin silver brows, a warm slight smile. Cobalt jacket, charcoal skirt, cream collar, dark shoes. Differences planned in ART_DIRECTION.md section 3.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.8,
+    "muscle": 0.35,
+    "weight": 0.6,
+    "proportions": 0.45,
+    "height": 0.42,
+    "cupsize": 0.5,
+    "firmness": 0.4,
+    "race": {
+      "caucasian": 0.3,
+      "african": 0.1,
+      "asian": 0.6
+    }
+  },
+  "targets": [
+    {
+      "target": "measure-neck-circ-incr",
+      "value": 1.0
+    },
+    {
+      "target": "measure-neck-height-decr",
+      "value": 0.5
+    }
+  ],
+  "neck_cut": 0.3,
+  "neck_gap": 0.005,
+  "look": {
+    "skin": [
+      0.84,
+      0.66,
+      0.52
+    ],
+    "iris": [
+      0.32,
+      0.22,
+      0.13
+    ],
+    "brows": [
+      0.74,
+      0.74,
+      0.76
+    ],
+    "lips": [
+      0.74,
+      0.46,
+      0.46
+    ],
+    "liner": [
+      0.22,
+      0.16,
+      0.14
+    ],
+    "teeth": [
+      0.96,
+      0.94,
+      0.9
+    ],
+    "skin_roughness": 0.75,
+    "lash_wing": {
+      "from": 0.6,
+      "deg": 10.0
+    }
+  },
+  "head": {
+    "lift": -0.008,
+    "ears": true,
+    "cranium": {
+      "r": [
+        0.087,
+        0.1,
+        0.1
+      ]
+    },
+    "face": {
+      "r": [
+        0.074,
+        0.068,
+        0.06
+      ]
+    },
+    "jaw": {
+      "r": [
+        0.058,
+        0.06,
+        0.05
+      ]
+    },
+    "chin_box": {
+      "half": [
+        0.016,
+        0.011,
+        0.011
+      ]
+    },
+    "eye": {
+      "c": [
+        0.034,
+        -0.071,
+        0.063
+      ],
+      "R": 0.0175
+    },
+    "lids": {
+      "upper": {
+        "edge": 30.0
+      },
+      "lower": {
+        "edge": -30.0
+      }
+    },
+    "brow": {
+      "points": [
+        [
+          -0.017,
+          0.026
+        ],
+        [
+          -0.004,
+          0.029
+        ],
+        [
+          0.01,
+          0.031
+        ],
+        [
+          0.023,
+          0.027
+        ]
+      ],
+      "width": 0.0062,
+      "thick": 0.0024,
+      "taper": 0.45
+    },
+    "mouth": {
+      "width": 0.026,
+      "smile": 2.8
+    },
+    "neck": {
+      "taper": 0.86
+    },
+    "cheek_pads": null
+  },
+  "clothes": [
+    "clothes/female_elegantsuit01/female_elegantsuit01.mhclo",
+    "clothes/shoes04/shoes04.mhclo"
+  ],
+  "outfit": {
+    "elegantsuit01": {
+      "colour": [
+        0.22,
+        0.36,
+        0.86
+      ],
+      "legs": [
+        0.2,
+        0.2,
+        0.24
+      ],
+      "trim": [
+        0.95,
+        0.92,
+        0.84
+      ],
+      "roughness": 0.88,
+      "contrast": 0.15,
+      "tris": 6000,
+      "island_colours": [
+        [
+          0.4,
+          0.65,
+          "legs"
+        ],
+        [
+          0.81,
+          0.8,
+          "trim"
+        ]
+      ]
+    },
+    "shoes04": {
+      "flat": true,
+      "colour": [
+        0.12,
+        0.09,
+        0.08
+      ],
+      "sole": [
+        0.1,
+        0.08,
+        0.07
+      ],
+      "sole_height": 0.012,
+      "tris": 1500
+    }
+  },
+  "head_scale": 0.96,
+  "skin_tris": 7500,
+  "hair": {
+    "colour": [
+      0.8,
+      0.8,
+      0.82
+    ],
+    "highlight": [
+      0.97,
+      0.97,
+      0.98
+    ],
+    "roughness": 0.7,
+    "thickness": [
+      0.004,
+      0.011
+    ],
+    "ramp": 0.04,
+    "hairline": [
+      [
+        0,
+        0.135
+      ],
+      [
+        35,
+        0.118
+      ],
+      [
+        70,
+        0.09
+      ],
+      [
+        100,
+        0.06
+      ],
+      [
+        125,
+        0.025
+      ],
+      [
+        150,
+        0.0
+      ],
+      [
+        180,
+        -0.012
+      ]
+    ],
+    "step": 0.0012,
+    "tris": 4400,
+    "seed": 4,
+    "blend": 0.007,
+    "edge_k": 0.008,
+    "sheen": 0.3,
+    "crevice": 0.35,
+    "valley": 0.007,
+    "petals": {
+      "pole_tilt": 32,
+      "root_phi": 5,
+      "radius": 0.03,
+      "flat": 2.6,
+      "peak": 0.5,
+      "root": 0.5,
+      "taper": 0.6,
+      "bend": 0.9,
+      "curl": 0,
+      "curl_lift": 0.0,
+      "sink": 0.65,
+      "tip": 0.003,
+      "points": 13,
+      "sweep": 0,
+      "items": [],
+      "grooves": [
+        {
+          "theta": -150,
+          "short": 4,
+          "radius": 0.003
+        },
+        {
+          "theta": -110,
+          "short": 4,
+          "radius": 0.003
+        },
+        {
+          "theta": -70,
+          "short": 4,
+          "radius": 0.003
+        },
+        {
+          "theta": -35,
+          "short": 4,
+          "radius": 0.003
+        },
+        {
+          "theta": 0,
+          "short": 4,
+          "radius": 0.003
+        },
+        {
+          "theta": 35,
+          "short": 4,
+          "radius": 0.003
+        },
+        {
+          "theta": 70,
+          "short": 4,
+          "radius": 0.003
+        },
+        {
+          "theta": 110,
+          "short": 4,
+          "radius": 0.003
+        },
+        {
+          "theta": 150,
+          "short": 4,
+          "radius": 0.003
+        }
+      ]
+    },
+    "tufts": [
+      {
+        "points": [
+          [
+            0,
+            0.07,
+            0.198
+          ],
+          [
+            0,
+            0.082,
+            0.212
+          ]
+        ],
+        "radii": [
+          0.04,
+          0.035
+        ]
+      }
+    ]
+  },
+  "expression_overrides": {
+    "neutral": {
+      "mouthSmileLeft": 0.12,
+      "mouthSmileRight": 0.12
+    }
+  },
+  "props": [
+    {
+      "ring": {
+        "c": [
+          0.034,
+          -0.098,
+          0.064
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "R": 0.0165
+      },
+      "r": 0.0012,
+      "colour": [
+        0.78,
+        0.6,
+        0.25
+      ]
+    },
+    {
+      "ring": {
+        "c": [
+          -0.034,
+          -0.098,
+          0.064
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "R": 0.0165
+      },
+      "r": 0.0012,
+      "colour": [
+        0.78,
+        0.6,
+        0.25
+      ]
+    },
+    {
+      "capsule": [
+        [
+          0.0175,
+          -0.099,
+          0.066
+        ],
+        [
+          0.0,
+          -0.1,
+          0.07
+        ]
+      ],
+      "r": 0.0011,
+      "colour": [
+        0.78,
+        0.6,
+        0.25
+      ]
+    },
+    {
+      "capsule": [
+        [
+          -0.0175,
+          -0.099,
+          0.066
+        ],
+        [
+          0.0,
+          -0.1,
+          0.07
+        ]
+      ],
+      "r": 0.0011,
+      "colour": [
+        0.78,
+        0.6,
+        0.25
+      ]
+    },
+    {
+      "capsule": [
+        [
+          0.0505,
+          -0.097,
+          0.066
+        ],
+        [
+          0.075,
+          -0.06,
+          0.066
+        ]
+      ],
+      "r": 0.0011,
+      "colour": [
+        0.78,
+        0.6,
+        0.25
+      ],
+      "clear": 0.0025
+    },
+    {
+      "capsule": [
+        [
+          0.075,
+          -0.06,
+          0.066
+        ],
+        [
+          0.08,
+          -0.005,
+          0.06
+        ]
+      ],
+      "r": 0.0011,
+      "colour": [
+        0.78,
+        0.6,
+        0.25
+      ],
+      "clear": 0.0025
+    },
+    {
+      "capsule": [
+        [
+          -0.0505,
+          -0.097,
+          0.066
+        ],
+        [
+          -0.075,
+          -0.06,
+          0.066
+        ]
+      ],
+      "r": 0.0011,
+      "colour": [
+        0.78,
+        0.6,
+        0.25
+      ],
+      "clear": 0.0025
+    },
+    {
+      "capsule": [
+        [
+          -0.075,
+          -0.06,
+          0.066
+        ],
+        [
+          -0.08,
+          -0.005,
+          0.06
+        ]
+      ],
+      "r": 0.0011,
+      "colour": [
+        0.78,
+        0.6,
+        0.25
+      ],
+      "clear": 0.0025
+    },
+    {
+      "capsule": [
+        [
+          -0.075,
+          0.09,
+          0.19
+        ],
+        [
+          0.068,
+          0.068,
+          0.228
+        ]
+      ],
+      "r": 0.0028,
+      "colour": [
+        0.98,
+        0.8,
+        0.15
+      ]
+    },
+    {
+      "sphere": [
+        -0.076,
+        0.0902,
+        0.1897
+      ],
+      "r": 0.0019,
+      "colour": [
+        0.15,
+        0.13,
+        0.12
+      ]
+    },
+    {
+      "sphere": [
+        0.069,
+        0.0678,
+        0.2283
+      ],
+      "r": 0.0031,
+      "colour": [
+        0.95,
+        0.58,
+        0.62
+      ]
+    }
+  ],
+  "note_neck": "v3 (5 Dec 2026): the neck was a thin stalk under the large head. MPFB neck girth +1.0 (ring 18% wider, 13% deeper at the cut) and neck height -0.5 (1.4 cm shorter); the head's neck narrows less towards the jaw (taper 0.8 -> 0.86).",
+  "walk": {"frames": 30, "step": 0.62, "swing": 11, "bob": 0.009, "nod": 2, "lift": 0.07, "toe_up": 12, "heel_up": 36, "elbow": 8},
+  "note_walk": "Walk-on (art/quiz/walk.py): cycle frames at 24 fps by personality (the nervous rookie 24, the presenter 26, the calm professor 30), step as a fraction of leg length, arm swing, hip bob and nod as fractions of height or degrees (starting values, tuned by eye in the pictures)."
+}

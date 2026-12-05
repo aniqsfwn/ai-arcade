@@ -1,0 +1,437 @@
+{
+ "note": "The 20-game cost batch for Quiz Showdown (5 December 2026: about 400 real calls and about $0.04; stops at $0.15, 500 calls or three model failures in a row; runs once). Written before the run. cast: the AI contestants on stage (one or two, so the run covers both shows and stays near 440 calls before replacements); categories: the five rounds' categories, each of the ten used ten times; profiles: changes to the personality settings for that game (overthink_scale and wildcard_scale multiply the per-difficulty chances); player_knows: the simulated player's chance of knowing an answer (otherwise a random pick).",
+ "games": [
+  {
+   "game": 1,
+   "cast": [
+    "professor"
+   ],
+   "categories": [
+    "Science",
+    "Geography",
+    "History",
+    "Nature",
+    "Sport"
+   ],
+   "profiles": {
+    "professor": {
+     "overthink_scale": 2.0,
+     "overthink_below": 0.8
+    }
+   },
+   "player_knows": 0.7
+  },
+  {
+   "game": 2,
+   "cast": [
+    "rookie",
+    "professor"
+   ],
+   "categories": [
+    "Nature",
+    "Sport",
+    "Art",
+    "Music",
+    "Space"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.35,
+     "panic_on_hard": 0.25
+    },
+    "professor": {
+     "overthink_scale": 0.5,
+     "overthink_below": 0.9
+    }
+   },
+   "player_knows": 0.3
+  },
+  {
+   "game": 3,
+   "cast": [
+    "professor"
+   ],
+   "categories": [
+    "Music",
+    "Space",
+    "Food",
+    "Language",
+    "Science"
+   ],
+   "profiles": {
+    "professor": {
+     "overthink_scale": 1.0,
+     "overthink_below": 0.95
+    }
+   },
+   "player_knows": 0.5
+  },
+  {
+   "game": 4,
+   "cast": [
+    "rookie"
+   ],
+   "categories": [
+    "Language",
+    "Science",
+    "Geography",
+    "History",
+    "Nature"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.15,
+     "panic_on_hard": 0.1
+    }
+   },
+   "player_knows": 0.7
+  },
+  {
+   "game": 5,
+   "cast": [
+    "rookie",
+    "joker"
+   ],
+   "categories": [
+    "History",
+    "Nature",
+    "Sport",
+    "Art",
+    "Music"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.35,
+     "panic_on_hard": 0.25
+    },
+    "joker": {
+     "wildcard_scale": 1.5
+    }
+   },
+   "player_knows": 0.3
+  },
+  {
+   "game": 6,
+   "cast": [
+    "rookie",
+    "professor"
+   ],
+   "categories": [
+    "Art",
+    "Music",
+    "Space",
+    "Food",
+    "Language"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.55,
+     "panic_on_hard": 0.05
+    },
+    "professor": {
+     "overthink_scale": 1.0,
+     "overthink_below": 0.95
+    }
+   },
+   "player_knows": 0.5
+  },
+  {
+   "game": 7,
+   "cast": [
+    "professor",
+    "joker"
+   ],
+   "categories": [
+    "Food",
+    "Language",
+    "Science",
+    "Geography",
+    "History"
+   ],
+   "profiles": {
+    "professor": {
+     "overthink_scale": 2.0,
+     "overthink_below": 0.8
+    },
+    "joker": {
+     "wildcard_scale": 1.0
+    }
+   },
+   "player_knows": 0.7
+  },
+  {
+   "game": 8,
+   "cast": [
+    "professor"
+   ],
+   "categories": [
+    "Geography",
+    "History",
+    "Nature",
+    "Sport",
+    "Art"
+   ],
+   "profiles": {
+    "professor": {
+     "overthink_scale": 0.5,
+     "overthink_below": 0.9
+    }
+   },
+   "player_knows": 0.3
+  },
+  {
+   "game": 9,
+   "cast": [
+    "joker"
+   ],
+   "categories": [
+    "Sport",
+    "Art",
+    "Music",
+    "Space",
+    "Food"
+   ],
+   "profiles": {
+    "joker": {
+     "wildcard_scale": 0.5
+    }
+   },
+   "player_knows": 0.5
+  },
+  {
+   "game": 10,
+   "cast": [
+    "joker"
+   ],
+   "categories": [
+    "Space",
+    "Food",
+    "Language",
+    "Science",
+    "Geography"
+   ],
+   "profiles": {
+    "joker": {
+     "wildcard_scale": 1.0
+    }
+   },
+   "player_knows": 0.7
+  },
+  {
+   "game": 11,
+   "cast": [
+    "joker"
+   ],
+   "categories": [
+    "Science",
+    "Geography",
+    "History",
+    "Nature",
+    "Sport"
+   ],
+   "profiles": {
+    "joker": {
+     "wildcard_scale": 1.5
+    }
+   },
+   "player_knows": 0.3
+  },
+  {
+   "game": 12,
+   "cast": [
+    "rookie"
+   ],
+   "categories": [
+    "Nature",
+    "Sport",
+    "Art",
+    "Music",
+    "Space"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.55,
+     "panic_on_hard": 0.05
+    }
+   },
+   "player_knows": 0.5
+  },
+  {
+   "game": 13,
+   "cast": [
+    "rookie"
+   ],
+   "categories": [
+    "Music",
+    "Space",
+    "Food",
+    "Language",
+    "Science"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.15,
+     "panic_on_hard": 0.1
+    }
+   },
+   "player_knows": 0.7
+  },
+  {
+   "game": 14,
+   "cast": [
+    "joker"
+   ],
+   "categories": [
+    "Language",
+    "Science",
+    "Geography",
+    "History",
+    "Nature"
+   ],
+   "profiles": {
+    "joker": {
+     "wildcard_scale": 1.5
+    }
+   },
+   "player_knows": 0.3
+  },
+  {
+   "game": 15,
+   "cast": [
+    "professor"
+   ],
+   "categories": [
+    "History",
+    "Nature",
+    "Sport",
+    "Art",
+    "Music"
+   ],
+   "profiles": {
+    "professor": {
+     "overthink_scale": 1.0,
+     "overthink_below": 0.95
+    }
+   },
+   "player_knows": 0.5
+  },
+  {
+   "game": 16,
+   "cast": [
+    "rookie",
+    "professor"
+   ],
+   "categories": [
+    "Art",
+    "Music",
+    "Space",
+    "Food",
+    "Language"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.15,
+     "panic_on_hard": 0.1
+    },
+    "professor": {
+     "overthink_scale": 2.0,
+     "overthink_below": 0.8
+    }
+   },
+   "player_knows": 0.7
+  },
+  {
+   "game": 17,
+   "cast": [
+    "rookie",
+    "joker"
+   ],
+   "categories": [
+    "Food",
+    "Language",
+    "Science",
+    "Geography",
+    "History"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.35,
+     "panic_on_hard": 0.25
+    },
+    "joker": {
+     "wildcard_scale": 1.5
+    }
+   },
+   "player_knows": 0.3
+  },
+  {
+   "game": 18,
+   "cast": [
+    "professor",
+    "joker"
+   ],
+   "categories": [
+    "Geography",
+    "History",
+    "Nature",
+    "Sport",
+    "Art"
+   ],
+   "profiles": {
+    "professor": {
+     "overthink_scale": 1.0,
+     "overthink_below": 0.95
+    },
+    "joker": {
+     "wildcard_scale": 0.5
+    }
+   },
+   "player_knows": 0.5
+  },
+  {
+   "game": 19,
+   "cast": [
+    "rookie",
+    "professor"
+   ],
+   "categories": [
+    "Sport",
+    "Art",
+    "Music",
+    "Space",
+    "Food"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.15,
+     "panic_on_hard": 0.1
+    },
+    "professor": {
+     "overthink_scale": 2.0,
+     "overthink_below": 0.8
+    }
+   },
+   "player_knows": 0.7
+  },
+  {
+   "game": 20,
+   "cast": [
+    "rookie"
+   ],
+   "categories": [
+    "Space",
+    "Food",
+    "Language",
+    "Science",
+    "Geography"
+   ],
+   "profiles": {
+    "rookie": {
+     "second_guess": 0.35,
+     "panic_on_hard": 0.25
+    }
+   },
+   "player_knows": 0.3
+  }
+ ]
+}

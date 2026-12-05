@@ -1,0 +1,51 @@
+# Secrets: the real .env is never committed (see .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+
+# Databases, game saves and local runtime data (every service keeps them in var/)
+var/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+checkpoints/
+
+# Logs and generated reports. The final hand-in report files are added on purpose
+# with `git add -f reports/cost_report_<date>.* reports/summary.json` (brief section 10.1).
+logs/
+*.log
+reports/
+
+# Player build output
+build/
+installer-out/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Per-game eval outputs; the merged result in evals/results/<date>.json is what is kept
+evals/results/parts/

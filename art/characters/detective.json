@@ -1,0 +1,81 @@
+{
+  "id": "detective",
+  "name": "The detective",
+  "role": "the player",
+  "note": "Seen only as hands and forearms: tweed jacket sleeves, white shirt cuffs, a man in his forties.",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.6,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "proportions": 0.6,
+    "height": 0.55,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {
+      "caucasian": 0.7,
+      "african": 0.15,
+      "asian": 0.15
+    }
+  },
+  "rig": "game_engine",
+  "skin": "skins/middleage_caucasian_male/middleage_caucasian_male.mhmat",
+  "eyes": "eyes/low-poly/low-poly.mhclo",
+  "eyebrows": "eyebrows/eyebrow007/eyebrow007.mhclo",
+  "eyelashes": "eyelashes/eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth/teeth_base/teeth_base.mhclo",
+  "tongue": "tongue/tongue01/tongue01.mhclo",
+  "hair": "hair/short02/short02.mhclo",
+  "clothes": [
+    "clothes/male_elegantsuit01/male_elegantsuit01.mhclo"
+  ],
+  "targets": [],
+  "tints": {
+    "elegantsuit": {
+      "multiply": [
+        0.46,
+        0.36,
+        0.26
+      ]
+    }
+  },
+  "eye_colour": "brown",
+  "hold": {
+    "point": [
+      0.0,
+      -0.36,
+      -0.05
+    ],
+    "hands": {
+      "l": {
+        "offset": [
+          0.1,
+          -0.05,
+          -0.17
+        ],
+        "fingers": [
+          -0.2,
+          -0.15,
+          1.0
+        ],
+        "palm_forward": 0.6,
+        "curl": 0.45
+      },
+      "r": {
+        "offset": [
+          -0.1,
+          -0.05,
+          -0.17
+        ],
+        "fingers": [
+          0.2,
+          -0.15,
+          1.0
+        ],
+        "palm_forward": 0.6,
+        "curl": 0.45
+      }
+    },
+    "cut": 0.16
+  }
+}

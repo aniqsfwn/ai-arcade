@@ -1,0 +1,45 @@
+# Usernames that are refused. Compared in lowercase after removing underscores and digits.
+# [reserved] names are refused when they match exactly.
+# [offensive] words are refused when they appear anywhere in the name (also with simple
+# letter-for-digit swaps such as 4 for a, 3 for e, 0 for o, 1 for i). Words that sit inside
+# ordinary words ("therapist", "spicy", "torpedo") are left out on purpose.
+[reserved]
+admin
+administrator
+root
+system
+sysadmin
+superuser
+moderator
+mod
+staff
+support
+helpdesk
+owner
+official
+security
+gateway
+api
+null
+undefined
+anonymous
+everyone
+guest
+test
+arcade
+aiarcade
+[offensive]
+fuck
+shit
+cunt
+bitch
+bastard
+whore
+slut
+nigger
+nigga
+faggot
+retard
+nazi
+hitler
+kike

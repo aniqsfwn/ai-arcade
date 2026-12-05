@@ -1,0 +1,1009 @@
+{
+  "version": 1,
+  "note": "Room and object IDs shared by the Midnight Mansion service and the 3D client. IDs are stable: save state, clue placement, visibility and tests all use them.",
+  "floors": {
+    "-1": "Basement",
+    "0": "Ground floor",
+    "1": "First floor"
+  },
+  "rooms": [
+    {
+      "id": "foyer",
+      "name": "Entrance foyer",
+      "floor": 0,
+      "size_m": [
+        9,
+        8
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "coat_stand",
+          "name": "Coat stand",
+          "kind": "furniture",
+          "hide": [
+            "document",
+            "trace"
+          ],
+          "text": "Wet coats hang heavy on the brass hooks."
+        },
+        {
+          "id": "umbrella_stand",
+          "name": "Umbrella stand",
+          "kind": "container",
+          "hide": [
+            "weapon",
+            "trace"
+          ],
+          "text": "A porcelain stand crowded with black umbrellas."
+        },
+        {
+          "id": "guest_book",
+          "name": "Guest book",
+          "kind": "document",
+          "hide": [
+            "document"
+          ],
+          "text": "A leather book on a lectern, open to tonight's page."
+        },
+        {
+          "id": "foyer_rug",
+          "name": "Persian rug",
+          "kind": "floor",
+          "hide": [
+            "trace"
+          ],
+          "text": "Mud from many boots darkens the fringe."
+        }
+      ]
+    },
+    {
+      "id": "main_hall",
+      "name": "Main hall",
+      "floor": 0,
+      "size_m": [
+        3,
+        14
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "grandfather_clock",
+          "name": "Grandfather clock",
+          "kind": "mechanism",
+          "hide": [
+            "trace",
+            "document"
+          ],
+          "text": "Its pendulum swings slow and loud in the quiet."
+        },
+        {
+          "id": "hall_telephone",
+          "name": "Telephone table",
+          "kind": "furniture",
+          "hide": [
+            "document"
+          ],
+          "text": "A candlestick telephone beside a call log pad."
+        },
+        {
+          "id": "portrait_wall",
+          "name": "Family portraits",
+          "kind": "decor",
+          "hide": [
+            "document"
+          ],
+          "text": "Generations of the family stare down, one frame hanging crooked."
+        }
+      ]
+    },
+    {
+      "id": "dining_room",
+      "name": "Dining room",
+      "floor": 0,
+      "size_m": [
+        9,
+        7
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "dining_table",
+          "name": "Dining table",
+          "kind": "furniture",
+          "hide": [
+            "trace",
+            "document"
+          ],
+          "text": "The supper plates were never cleared."
+        },
+        {
+          "id": "sideboard",
+          "name": "Sideboard",
+          "kind": "container",
+          "hide": [
+            "weapon",
+            "document"
+          ],
+          "text": "Silverware drawers and a row of decanters."
+        },
+        {
+          "id": "wine_glasses",
+          "name": "Wine glasses",
+          "kind": "evidence",
+          "hide": [
+            "trace"
+          ],
+          "text": "Eight glasses, some with dregs of claret."
+        },
+        {
+          "id": "dining_fireplace",
+          "name": "Fireplace",
+          "kind": "fireplace",
+          "hide": [
+            "trace",
+            "weapon"
+          ],
+          "text": "Low embers and a brass fire set."
+        }
+      ]
+    },
+    {
+      "id": "ballroom",
+      "name": "Ballroom",
+      "floor": 0,
+      "size_m": [
+        13,
+        10
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "gramophone",
+          "name": "Gramophone",
+          "kind": "mechanism",
+          "hide": [
+            "document",
+            "trace"
+          ],
+          "text": "A record still on the turntable, the needle lifted."
+        },
+        {
+          "id": "ballroom_curtains",
+          "name": "Velvet curtains",
+          "kind": "decor",
+          "hide": [
+            "weapon",
+            "trace"
+          ],
+          "text": "Floor-length burgundy velvet, one tie-back missing."
+        },
+        {
+          "id": "piano",
+          "name": "Grand piano",
+          "kind": "furniture",
+          "hide": [
+            "document",
+            "trace"
+          ],
+          "text": "The lid is closed; sheet music is scattered beneath."
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "floor": 0,
+      "size_m": [
+        9,
+        8
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "reading_desk",
+          "name": "Reading desk",
+          "kind": "container",
+          "hide": [
+            "document",
+            "trace"
+          ],
+          "text": "A green-shaded lamp, an open atlas, and a shallow drawer under the top."
+        },
+        {
+          "id": "bookshelves",
+          "name": "Bookshelves",
+          "kind": "furniture",
+          "hide": [
+            "document"
+          ],
+          "text": "Floor-to-ceiling shelves; one gap where a volume is missing."
+        },
+        {
+          "id": "library_armchair",
+          "name": "Wingback armchair",
+          "kind": "furniture",
+          "hide": [
+            "trace",
+            "weapon"
+          ],
+          "text": "The cushion is still dented."
+        },
+        {
+          "id": "library_fireplace",
+          "name": "Fireplace",
+          "kind": "fireplace",
+          "hide": [
+            "trace",
+            "document"
+          ],
+          "text": "Recently used; paper ash curls in the grate."
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "name": "Study",
+      "floor": 0,
+      "size_m": [
+        7,
+        6
+      ],
+      "private": true,
+      "objects": [
+        {
+          "id": "writing_desk",
+          "name": "Writing desk",
+          "kind": "container",
+          "hide": [
+            "document",
+            "trace"
+          ],
+          "text": "A locked drawer and a blotter pad full of reversed ink."
+        },
+        {
+          "id": "study_safe",
+          "name": "Wall safe",
+          "kind": "container",
+          "hide": [
+            "document"
+          ],
+          "text": "Hidden behind a hunting print."
+        },
+        {
+          "id": "study_window",
+          "name": "Window",
+          "kind": "decor",
+          "hide": [
+            "trace"
+          ],
+          "text": "The latch is unfastened; rain beads on the sill."
+        },
+        {
+          "id": "decanter_tray",
+          "name": "Decanter tray",
+          "kind": "evidence",
+          "hide": [
+            "trace"
+          ],
+          "text": "A brandy decanter and two glasses."
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "floor": 0,
+      "size_m": [
+        8,
+        7
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "knife_block",
+          "name": "Knife block",
+          "kind": "container",
+          "hide": [
+            "document",
+            "trace"
+          ],
+          "text": "Seven knives, one slot empty."
+        },
+        {
+          "id": "range_stove",
+          "name": "Range stove",
+          "kind": "fireplace",
+          "hide": [
+            "trace",
+            "weapon"
+          ],
+          "text": "Still warm; a kettle ticks as it cools."
+        },
+        {
+          "id": "pantry_shelf",
+          "name": "Pantry shelf",
+          "kind": "container",
+          "hide": [
+            "weapon",
+            "document"
+          ],
+          "text": "Jars, tins and a labelled bottle of rat poison."
+        },
+        {
+          "id": "servant_bell_board",
+          "name": "Servant bell board",
+          "kind": "mechanism",
+          "hide": [
+            "document"
+          ],
+          "text": "Brass bells labelled by room; one flag still dropped."
+        }
+      ]
+    },
+    {
+      "id": "conservatory",
+      "name": "Conservatory",
+      "floor": 0,
+      "size_m": [
+        10,
+        7
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "potting_bench",
+          "name": "Potting bench",
+          "kind": "furniture",
+          "hide": [
+            "trace",
+            "weapon"
+          ],
+          "text": "Clay pots, twine and a trowel crusted with red earth."
+        },
+        {
+          "id": "flower_bed",
+          "name": "Orchid bed",
+          "kind": "floor",
+          "hide": [
+            "weapon",
+            "trace"
+          ],
+          "text": "The soil looks freshly disturbed."
+        },
+        {
+          "id": "garden_door",
+          "name": "Garden door",
+          "kind": "door",
+          "hide": [
+            "trace"
+          ],
+          "text": "It opens onto the storm; the mat is soaked."
+        }
+      ]
+    },
+    {
+      "id": "upper_gallery",
+      "name": "Upper gallery",
+      "floor": 1,
+      "size_m": [
+        3,
+        12
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "gallery_balustrade",
+          "name": "Balustrade",
+          "kind": "decor",
+          "hide": [
+            "trace"
+          ],
+          "text": "It overlooks the main hall below."
+        },
+        {
+          "id": "linen_press",
+          "name": "Linen press",
+          "kind": "container",
+          "hide": [
+            "weapon",
+            "document"
+          ],
+          "text": "Stacks of pressed sheets that smell of lavender."
+        }
+      ]
+    },
+    {
+      "id": "master_bedroom",
+      "name": "Master bedroom",
+      "floor": 1,
+      "size_m": [
+        9,
+        8
+      ],
+      "private": true,
+      "objects": [
+        {
+          "id": "dressing_table",
+          "name": "Dressing table",
+          "kind": "container",
+          "hide": [
+            "document",
+            "trace"
+          ],
+          "text": "Perfume bottles and a jewellery box left open."
+        },
+        {
+          "id": "bedside_drawer",
+          "name": "Bedside drawer",
+          "kind": "container",
+          "hide": [
+            "document",
+            "weapon"
+          ],
+          "text": "A small drawer with a brass key in the lock."
+        },
+        {
+          "id": "wardrobe",
+          "name": "Wardrobe",
+          "kind": "container",
+          "hide": [
+            "trace",
+            "document"
+          ],
+          "text": "Rows of evening clothes, one hanger empty."
+        }
+      ]
+    },
+    {
+      "id": "guest_bedroom_east",
+      "name": "East guest bedroom",
+      "floor": 1,
+      "size_m": [
+        6,
+        6
+      ],
+      "private": true,
+      "objects": [
+        {
+          "id": "east_suitcase",
+          "name": "Travelling case",
+          "kind": "container",
+          "hide": [
+            "document",
+            "trace",
+            "weapon"
+          ],
+          "text": "Half unpacked, a train ticket tucked in the lid."
+        },
+        {
+          "id": "east_washstand",
+          "name": "Washstand",
+          "kind": "furniture",
+          "hide": [
+            "trace"
+          ],
+          "text": "The basin water is pink-tinged."
+        }
+      ]
+    },
+    {
+      "id": "guest_bedroom_west",
+      "name": "West guest bedroom",
+      "floor": 1,
+      "size_m": [
+        6,
+        6
+      ],
+      "private": true,
+      "objects": [
+        {
+          "id": "west_writing_case",
+          "name": "Writing case",
+          "kind": "container",
+          "hide": [
+            "document"
+          ],
+          "text": "Monogrammed stationery and an unfinished letter."
+        },
+        {
+          "id": "west_bed",
+          "name": "Four-poster bed",
+          "kind": "furniture",
+          "hide": [
+            "trace",
+            "weapon"
+          ],
+          "text": "Not slept in; the counterpane is creased by someone sitting."
+        }
+      ]
+    },
+    {
+      "id": "childs_room",
+      "name": "Child's room",
+      "floor": 1,
+      "size_m": [
+        6,
+        5
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "toy_chest",
+          "name": "Toy chest",
+          "kind": "container",
+          "hide": [
+            "weapon",
+            "document"
+          ],
+          "text": "Tin soldiers and a rocking horse with a cracked ear."
+        },
+        {
+          "id": "childs_window_seat",
+          "name": "Window seat",
+          "kind": "furniture",
+          "hide": [
+            "trace",
+            "document"
+          ],
+          "text": "A good view of the garden path below."
+        }
+      ]
+    },
+    {
+      "id": "bathroom",
+      "name": "Bathroom",
+      "floor": 1,
+      "size_m": [
+        5,
+        4
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "medicine_cabinet",
+          "name": "Medicine cabinet",
+          "kind": "container",
+          "hide": [
+            "document",
+            "trace"
+          ],
+          "text": "Tonics, a bottle of laudanum, and an empty space on the shelf."
+        },
+        {
+          "id": "bath_tub",
+          "name": "Clawfoot bath",
+          "kind": "furniture",
+          "hide": [
+            "trace"
+          ],
+          "text": "A damp towel is draped over the rim."
+        }
+      ]
+    },
+    {
+      "id": "servant_quarters",
+      "name": "Servant quarters",
+      "floor": 1,
+      "size_m": [
+        5,
+        5
+      ],
+      "private": true,
+      "objects": [
+        {
+          "id": "servant_trunk",
+          "name": "Servant's trunk",
+          "kind": "container",
+          "hide": [
+            "document",
+            "weapon"
+          ],
+          "text": "Plain clothes, a Bible, and letters tied with string."
+        },
+        {
+          "id": "servant_washbasin",
+          "name": "Washbasin",
+          "kind": "furniture",
+          "hide": [
+            "trace"
+          ],
+          "text": "A cake of carbolic soap and a scrubbing brush."
+        }
+      ]
+    },
+    {
+      "id": "service_corridor",
+      "name": "Service corridor",
+      "floor": -1,
+      "size_m": [
+        2,
+        15
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "coal_chute",
+          "name": "Coal chute",
+          "kind": "container",
+          "hide": [
+            "weapon",
+            "trace"
+          ],
+          "text": "Black dust spills across the flagstones."
+        },
+        {
+          "id": "corridor_lamp_hooks",
+          "name": "Lamp hooks",
+          "kind": "decor",
+          "hide": [
+            "trace"
+          ],
+          "text": "One oil lamp missing from its hook."
+        }
+      ]
+    },
+    {
+      "id": "wine_cellar",
+      "name": "Wine cellar",
+      "floor": -1,
+      "size_m": [
+        8,
+        6
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "wine_racks",
+          "name": "Wine racks",
+          "kind": "container",
+          "hide": [
+            "weapon",
+            "document"
+          ],
+          "text": "Dusty bottles, a few recently disturbed."
+        },
+        {
+          "id": "cellar_ledger",
+          "name": "Cellar ledger",
+          "kind": "document",
+          "hide": [
+            "document"
+          ],
+          "text": "The butler's record of bottles taken."
+        },
+        {
+          "id": "cellar_floor",
+          "name": "Flagstone floor",
+          "kind": "floor",
+          "hide": [
+            "trace"
+          ],
+          "text": "Damp stone with scuffs near the far wall."
+        }
+      ]
+    },
+    {
+      "id": "boiler_room",
+      "name": "Boiler room",
+      "floor": -1,
+      "size_m": [
+        7,
+        5
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "furnace",
+          "name": "Furnace",
+          "kind": "fireplace",
+          "hide": [
+            "trace",
+            "weapon",
+            "document"
+          ],
+          "text": "The firebox glows; the door is warm to touch."
+        },
+        {
+          "id": "tool_rack",
+          "name": "Tool rack",
+          "kind": "container",
+          "hide": [
+            "weapon"
+          ],
+          "text": "Pokers, tongs and a gap where something hung."
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Storage room",
+      "floor": -1,
+      "size_m": [
+        7,
+        6
+      ],
+      "private": false,
+      "objects": [
+        {
+          "id": "dust_sheets",
+          "name": "Dust-sheeted furniture",
+          "kind": "furniture",
+          "hide": [
+            "weapon",
+            "trace"
+          ],
+          "text": "Shrouded shapes; one sheet has been pulled aside."
+        },
+        {
+          "id": "old_trunks",
+          "name": "Old trunks",
+          "kind": "container",
+          "hide": [
+            "document",
+            "weapon"
+          ],
+          "text": "Steamer trunks labelled with faded hotel stickers."
+        }
+      ]
+    }
+  ],
+  "connections": [
+    [
+      "foyer",
+      "main_hall"
+    ],
+    [
+      "main_hall",
+      "dining_room"
+    ],
+    [
+      "main_hall",
+      "ballroom"
+    ],
+    [
+      "main_hall",
+      "library"
+    ],
+    [
+      "main_hall",
+      "study"
+    ],
+    [
+      "library",
+      "study"
+    ],
+    [
+      "dining_room",
+      "kitchen"
+    ],
+    [
+      "ballroom",
+      "conservatory"
+    ],
+    [
+      "main_hall",
+      "upper_gallery"
+    ],
+    [
+      "kitchen",
+      "service_corridor"
+    ],
+    [
+      "kitchen",
+      "servant_quarters"
+    ],
+    [
+      "upper_gallery",
+      "master_bedroom"
+    ],
+    [
+      "upper_gallery",
+      "guest_bedroom_east"
+    ],
+    [
+      "upper_gallery",
+      "guest_bedroom_west"
+    ],
+    [
+      "upper_gallery",
+      "childs_room"
+    ],
+    [
+      "upper_gallery",
+      "bathroom"
+    ],
+    [
+      "upper_gallery",
+      "servant_quarters"
+    ],
+    [
+      "service_corridor",
+      "wine_cellar"
+    ],
+    [
+      "service_corridor",
+      "boiler_room"
+    ],
+    [
+      "service_corridor",
+      "storage"
+    ]
+  ],
+  "hidden_connections": [
+    [
+      "study",
+      "wine_cellar"
+    ]
+  ],
+  "doors": [
+    {
+      "id": "door_foyer__main_hall",
+      "between": [
+        "foyer",
+        "main_hall"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_main_hall__dining_room",
+      "between": [
+        "main_hall",
+        "dining_room"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_main_hall__ballroom",
+      "between": [
+        "main_hall",
+        "ballroom"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_main_hall__library",
+      "between": [
+        "main_hall",
+        "library"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_main_hall__study",
+      "between": [
+        "main_hall",
+        "study"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_library__study",
+      "between": [
+        "library",
+        "study"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_dining_room__kitchen",
+      "between": [
+        "dining_room",
+        "kitchen"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_ballroom__conservatory",
+      "between": [
+        "ballroom",
+        "conservatory"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "stairs_main_hall__upper_gallery",
+      "between": [
+        "main_hall",
+        "upper_gallery"
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stairs_kitchen__service_corridor",
+      "between": [
+        "kitchen",
+        "service_corridor"
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stairs_kitchen__servant_quarters",
+      "between": [
+        "kitchen",
+        "servant_quarters"
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "door_upper_gallery__master_bedroom",
+      "between": [
+        "upper_gallery",
+        "master_bedroom"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_upper_gallery__guest_bedroom_east",
+      "between": [
+        "upper_gallery",
+        "guest_bedroom_east"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_upper_gallery__guest_bedroom_west",
+      "between": [
+        "upper_gallery",
+        "guest_bedroom_west"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_upper_gallery__childs_room",
+      "between": [
+        "upper_gallery",
+        "childs_room"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_upper_gallery__bathroom",
+      "between": [
+        "upper_gallery",
+        "bathroom"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_upper_gallery__servant_quarters",
+      "between": [
+        "upper_gallery",
+        "servant_quarters"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_service_corridor__wine_cellar",
+      "between": [
+        "service_corridor",
+        "wine_cellar"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_service_corridor__boiler_room",
+      "between": [
+        "service_corridor",
+        "boiler_room"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "door_service_corridor__storage",
+      "between": [
+        "service_corridor",
+        "storage"
+      ],
+      "kind": "door"
+    },
+    {
+      "id": "passage_study__wine_cellar",
+      "between": [
+        "study",
+        "wine_cellar"
+      ],
+      "kind": "hidden"
+    }
+  ]
+}

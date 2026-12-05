@@ -1,0 +1,11 @@
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+# Quiz Showdown development server (web/quiz-devserver)
+.nuxt-quiz/
+.output-quiz/
+# Fridge Wars development server (web/kitchen-devserver)
+.nuxt-kitchen/
+.output-kitchen/

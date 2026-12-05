@@ -1,0 +1,11 @@
+# Only requirements.txt and app/ go into the image (the house plan comes from the "shared" build context).
+.venv/
+**/__pycache__/
+**/*.pyc
+tests/
+scripts/
+pytest.ini
+.pytest_cache/
+requirements.in
+Dockerfile
+compose-entry.yml

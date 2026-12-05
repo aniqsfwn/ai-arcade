@@ -1,0 +1,8 @@
+# Fridge Wars: CrewAI
+crewai
+fastapi
+uvicorn[standard]
+httpx
+pydantic-settings
+python-dotenv
+pytest

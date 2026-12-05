@@ -1,0 +1,12 @@
+# Midnight Mansion: LangChain + LangGraph
+langchain
+langchain-core
+langgraph
+langgraph-checkpoint-sqlite
+langchain-openai
+fastapi
+uvicorn[standard]
+httpx
+pydantic-settings
+python-dotenv
+pytest

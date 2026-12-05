@@ -1,0 +1,189 @@
+{
+  "id": "vivienne",
+  "name": "Vivienne Marchetti",
+  "role": "an opera singer and guest of honour",
+  "note": "About 32, an Italian soprano: tall and upright, dark hair swept up into a high knot, a pearl-white gown to the floor, fuller behind, and a long rope of pearls. Chosen as the third suspect for the biggest difference in outline from the butler (a man in a tailcoat) and the housemaid (a slight girl in a mid-calf dress, apron and cap): PHASE5.md section 9.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.57,
+    "muscle": 0.35,
+    "weight": 0.42,
+    "proportions": 0.65,
+    "height": 0.62,
+    "cupsize": 0.55,
+    "firmness": 0.55,
+    "race": {"caucasian": 0.92, "african": 0.03, "asian": 0.05}
+  },
+  "rig": "game_engine",
+  "skin": "skins/young_caucasian_female2/young_caucasian_female2.mhmat",
+  "eyes": "eyes/low-poly/low-poly.mhclo",
+  "eyebrows": "eyebrows/eyebrow001/eyebrow001.mhclo",
+  "eyelashes": "eyelashes/eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth/teeth_base/teeth_base.mhclo",
+  "tongue": "tongue/tongue01/tongue01.mhclo",
+  "hair": "hair/ponytail01/ponytail01.mhclo",
+  "clothes": ["clothes/female_elegantsuit01/female_elegantsuit01.mhclo", "clothes/shoes03/shoes03.mhclo"],
+  "targets": [{"target": "measure-shoulder-dist-decr", "value": 0.5}],
+  "tints": {
+    "elegantsuit": {"grey": 1.0, "multiply": [1.0, 1.0, 1.0]},
+    "shoes03": {"grey": 1.0, "multiply": [2.6, 2.5, 2.3]},
+    "low-poly": {"saturation": 0.55},
+    "ponytail01": {"grey": 1.0, "multiply": [0.42, 0.3, 0.24]}
+  },
+  "skin_paint": {
+    "size": 2048,
+    "hair": ["ponytail"],
+    "brows": {
+      "colour": [0.07, 0.05, 0.04],
+      "strength": 0.9,
+      "gain": 1.4,
+      "density_blur": 3.0,
+      "core": [0.12, 0.5],
+      "inner": [0.04, 0.02],
+      "reach": 0.003,
+      "blur": 0.0004
+    },
+    "lashes": {"colour": [0.03, 0.025, 0.02], "strength": 0.8, "gain": 1.8, "density_blur": 2.0, "reach": 0.004, "blur": 0.0004},
+    "hair_fade": {"fade": 0.012, "front": 0.03, "band": 0.015},
+    "hair_shadow": {"colour": [0.16, 0.11, 0.09], "strength": 0.8, "reach": 0.015, "blur": 0.007},
+    "socket_desaturate": 0.12,
+    "socket_radius": [0.02, 0.036],
+    "stockings": {"top": 0.75, "colour": [0.82, 0.8, 0.76]}
+  },
+  "eye_colour": "brown",
+  "costume": {
+    "garment": "elegantsuit",
+    "kind": "gown",
+    "repaint": {"colour": [0.88, 0.86, 0.8], "weave": 0.05},
+    "hem": 1.12,
+    "cone": {"from": 0.1, "hem": [0.44, 0.42], "back": 0.04},
+    "thigh_share": 0.95,
+    "ramp": 0.15,
+    "side_blend": 0.12,
+    "hair": {
+      "on": "ponytail",
+      "bun": {
+        "z": -0.04,
+        "radius": [0.044, 0.042, 0.046],
+        "embed": 0.014,
+        "reach": 120,
+        "coil": 0.06,
+        "uv": [0.13, 0.76, 0.245, 0.87]
+      }
+    },
+    "shoulders": {"gap": 0.008, "fade": 0.07, "from_x": 0.07},
+    "bodice": {"gap": 0.006, "fade": 0.03, "lift": 0.06},
+    "necklace": {"pearls": 56, "radius": 0.0048, "drop": 0.24, "spread": 0.08, "offset": 0.003},
+    "vent_weld": 0.012
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "smooth": {"sigma": 2.5},
+      "calm": [
+        {"scale": 0.4, "bones": ["spine_01", "spine_02", "spine_03", "neck_01", "head"]},
+        {
+          "scale": 0.2,
+          "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+        }
+      ],
+      "file": "18_08",
+      "range": [70, 250],
+      "centre": true,
+      "loop_blend": 20,
+      "arms": {"turn_in": 10, "bend": 10, "twist": 20},
+      "hands": {"curl": [8, 14, 10], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "listen",
+      "smooth": {"sigma": 2.5},
+      "calm": [
+        {"scale": 0.4, "bones": ["spine_01", "spine_02", "spine_03", "neck_01", "head"]},
+        {
+          "scale": 0.2,
+          "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+        }
+      ],
+      "file": "18_08",
+      "range": [120, 290],
+      "centre": true,
+      "loop_blend": 20,
+      "arms": {"turn_in": 10, "bend": 10, "twist": 20},
+      "hands": {"curl": [8, 14, 10], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "talk",
+      "smooth": {"sigma": 2.5},
+      "calm": [
+        {"scale": 0.6, "bones": ["spine_01", "spine_02", "spine_03", "neck_01", "head"]},
+        {
+          "scale": 0.3,
+          "about": "idle",
+          "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+        }
+      ],
+      "file": "18_08",
+      "range": [360, 520],
+      "centre": true,
+      "loop_blend": 15,
+      "arms": {"turn_in": 10, "bend": 10, "twist": 20},
+      "hands": {"curl": [8, 14, 10], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "walk",
+      "smooth": [
+        {
+          "sigma": 2.0,
+          "root": false,
+          "bones": [
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "head",
+            "clavicle_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "clavicle_r",
+            "upperarm_r",
+            "lowerarm_r",
+            "hand_r"
+          ]
+        },
+        {"sigma": 1.0, "root": "rotation", "bones": ["pelvis"]}
+      ],
+      "calm": {
+        "scale": 0.6,
+        "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+      },
+      "arms": {"turn_in": 8, "bend": 10, "twist": 20},
+      "file": "07_04",
+      "cycle": "left_foot",
+      "in_place": true,
+      "lock_feet": {"crouch": 0.025, "straightest": 0.965},
+      "hands": {"curl": [8, 14, 10], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "turn_left",
+      "smooth": {"sigma": 1.5},
+      "file": "16_17",
+      "range": [30, 130],
+      "in_place": "pin",
+      "heading": "lock",
+      "heading_window": 5,
+      "hands": {"curl": [8, 14, 10], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "turn_right",
+      "smooth": {"sigma": 1.5},
+      "file": "16_19",
+      "range": [30, 103],
+      "in_place": "pin",
+      "heading": "lock",
+      "heading_window": 5,
+      "hands": {"curl": [8, 14, 10], "thumb": [6, 10, 8]}
+    }
+  ],
+  "neutral_reference": {"file": "18_08", "range": [120, 200]}
+}

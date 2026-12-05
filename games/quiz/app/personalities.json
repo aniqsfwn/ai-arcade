@@ -1,0 +1,9 @@
+{
+ "note": "Contestant personalities (ARCHITECTURE section 6), starting values. Applied by app/contestants.py to the contestant's own pick; they never see the key.",
+ "rookie": {"name": "Pip Parker", "role": "The Rookie", "second_guess": 0.35, "second_guess_below": 0.6,
+            "panic_on_hard": 0.10, "think_s": [8, 15]},
+ "professor": {"name": "Ada Quill", "role": "The Professor", "overthink": {"easy": 0.03, "medium": 0.08, "hard": 0.15},
+               "overthink_below": 0.9, "think_s": [4, 8]},
+ "joker": {"name": "Ziggy Zing", "role": "The Joker", "wildcard": {"easy": 0.10, "medium": 0.25, "hard": 0.30},
+           "think_s": [2, 14]}
+}

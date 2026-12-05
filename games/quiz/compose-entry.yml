@@ -1,0 +1,45 @@
+# The Quiz Showdown service block, exactly as it should appear under `services:` in docker-compose.yml, plus the
+# named volume to add under the file's top-level `volumes:`. The block is now in docker-compose.yml, where a few
+# lines differ (LLM_PROVIDER comes from .env there). That file, not this one, was built and run on 5 December 2026.
+#
+# Values come from .env by name only. Four settings are fixed here because inside Compose they must differ from a
+# local run: the bind address (every interface inside the container), the port, the data folder (on the volume) and
+# the gateway's address on the Compose network. The gateway service is assumed to be called `gateway` on port 8300;
+# it reaches this service as http://quiz:8303, so its QUIZ_URL must say that inside Compose.
+# LLM_PROVIDER is fixed to fake, so the service starts on its practice models whatever .env says.
+# QUIZ_AGENTS_LIVE is the one setting name beyond the three QUIZ_ lines in .env.example: true (with
+# LLM_PROVIDER=openai) lets the agents make real calls, counted against the spending limit in
+# app/agents/budget.py; empty or false keeps the practice models. LOG_DIR is left out on purpose: logs go to the
+# console (docker compose logs quiz). The timings and the cast (QUIZ_ROUNDS, QUIZ_ROUND_SECONDS, QUIZ_CONTESTANTS...)
+# keep the service's defaults, and QUIZ_PRACTICE_DELAY_S is for development only.
+
+services:
+  quiz:
+    build:
+      context: ./games/quiz
+    environment:
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?set INTERNAL_SECRET in .env}
+      LLM_PROVIDER: fake                                 # starts on the practice models (no call, no cost); for
+      QUIZ_AGENTS_LIVE: ${QUIZ_AGENTS_LIVE:-false}       # real agent calls set openai here AND QUIZ_AGENTS_LIVE=true
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:?set OPENAI_MODEL in .env}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-}                  # empty means the service's default
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}                      # an empty level would stop the service at start
+      QUIZ_HOST: 0.0.0.0
+      QUIZ_PORT: "8303"
+      QUIZ_DATA_DIR: /srv/var/quiz/data
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+    volumes:
+      - quiz-data:/srv/var/quiz                         # the games, the results outbox, the answer keys, the ledgers
+    ports:
+      - "127.0.0.1:8303:8303"   # 127.0.0.1 only, like every port in this file; the gateway uses the Compose network
+    depends_on:
+      gateway:
+        condition: service_started
+        required: false         # finished games wait in the quiz service's outbox until the gateway answers
+    restart: unless-stopped
+
+volumes:
+  quiz-data:

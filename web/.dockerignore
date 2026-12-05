@@ -1,0 +1,35 @@
+# The image is built from the app's sources (app/, server/, public/, nuxt.config.ts, package.json,
+# package-lock.json, tsconfig.json). Everything under public/ is kept: the games load their 3D assets from it.
+
+# Installed packages and earlier builds (the image installs and builds its own)
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+
+# Development servers for single games and their build folders
+kitchen-devserver/
+quiz-devserver/
+.nuxt-kitchen/
+.output-kitchen/
+.nuxt-quiz/
+.output-quiz/
+
+# Tests and their output
+tests/
+playwright.config.ts
+playwright.kitchen.config.ts
+playwright.quiz.config.ts
+test-results/
+playwright-report/
+
+# Asset and measurement scripts (run by hand on the developer's machine, not part of the build)
+scripts/
+
+# Local settings and files the image does not need
+.env
+.env.*
+.gitignore
+Dockerfile
+.dockerignore

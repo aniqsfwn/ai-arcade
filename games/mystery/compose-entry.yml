@@ -1,0 +1,48 @@
+# The Midnight Mansion service block, exactly as it should appear under `services:` in docker-compose.yml, plus the
+# named volume to add under the file's top-level `volumes:`. The block is now in docker-compose.yml, where a few
+# lines differ (LLM_PROVIDER comes from .env there). That file, not this one, was built and run on 5 December 2026.
+#
+# It starts on the practice model (LLM_PROVIDER fake: free, no key needed); the real model is a deliberate edit.
+# Values come from .env by name only. Four settings are fixed here because inside Compose they must differ from a
+# local run: the bind address (every interface inside the container), the port, the data folder (the volume) and the
+# gateway's address on the Compose network. The gateway service is assumed to be called `gateway` on port 8300; it
+# reaches this service as http://mystery:8301, so its MYSTERY_URL must say that inside Compose.
+# The house plan (shared/mansion/layout.json) is outside games/mystery: it comes in as the named build context
+# "shared" (Compose 2.17 or later), so the build context itself stays games/mystery with its own .dockerignore.
+# LOG_DIR is left out on purpose: logs go to the console (docker compose logs mystery).
+
+services:
+  mystery:
+    build:
+      context: ./games/mystery
+      additional_contexts:
+        shared: ./shared
+    environment:
+      LLM_PROVIDER: fake                                 # the practice model; set openai here for the real model
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?set INTERNAL_SECRET in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}                    # needed only with LLM_PROVIDER openai
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-}                  # empty means the service's default
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-}
+      GAME_TOKEN_BUDGET: ${GAME_TOKEN_BUDGET:-}
+      MYSTERY_PLAYABLE_ROOMS: ${MYSTERY_PLAYABLE_ROOMS:-library,study}
+      MYSTERY_REQUIRED_SUSPECTS: ${MYSTERY_REQUIRED_SUSPECTS:-graves,ada,vivienne}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}                      # an empty level would stop the service at start
+      MYSTERY_HOST: 0.0.0.0
+      MYSTERY_PORT: "8301"
+      MYSTERY_DATA_DIR: /data
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+    volumes:
+      - mystery-data:/data
+    ports:
+      - "127.0.0.1:8301:8301"   # 127.0.0.1 only, like every port in this file; the gateway uses the Compose network
+    depends_on:
+      gateway:
+        condition: service_started
+        required: false         # results wait in the service's outbox until the gateway answers
+    restart: unless-stopped
+
+volumes:
+  mystery-data:

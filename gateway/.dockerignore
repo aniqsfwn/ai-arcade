@@ -1,0 +1,12 @@
+# Only requirements.txt and app/ go into the image.
+.venv/
+**/__pycache__/
+**/*.pyc
+tests/
+pytest.ini
+.pytest_cache/
+requirements.in
+requirements-dev.in
+requirements-dev.txt
+Dockerfile
+.dockerignore

@@ -1,0 +1,178 @@
+/* AI Arcade: one building at night; each game is a lit window. */
+:root {
+  --night: #0f1526;
+  --night-deep: #090d18;
+  --stone: #2a2f3d;
+  --stone-edge: #3b4152;
+  --bone: #e8e2d6;
+  --bone-dim: #a9a397;
+  --moon: #9fc3e6;
+  --candle: #f2b25c;
+  --tungsten: #ffb347;
+  --studio: #e0559b;
+  --danger: #ff8a7a;
+  --ok: #9fd8a8;
+
+  --display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --text: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.4rem;
+  --step-4: 4rem;
+  --radius-small: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--bone);
+  font-family: var(--text);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 70% -10%, #1c2745 0%, transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+}
+
+a {
+  color: var(--bone);
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.5em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--candle);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.55em 1.2em;
+  border: 1px solid var(--bone);
+  border-radius: var(--radius-small);
+  background: var(--bone);
+  color: var(--night);
+  font: 600 var(--step-0) / 1 var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #fff;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--bone);
+}
+
+.button.quiet:hover {
+  background: rgba(232, 226, 214, 0.08);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input {
+  min-height: 44px;
+  padding: 0.6em 0.75em;
+  border: 1px solid var(--stone-edge);
+  border-radius: var(--radius-small);
+  background: var(--night-deep);
+  color: var(--bone);
+  font: inherit;
+}
+
+.field input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--candle);
+}
+
+.field .error {
+  color: var(--danger);
+  font-size: var(--step--1);
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--candle);
+  background: rgba(242, 178, 92, 0.08);
+  margin-bottom: 1rem;
+}
+
+.notice.bad {
+  border-color: var(--danger);
+  background: rgba(255, 138, 122, 0.08);
+}
+
+.notice.good {
+  border-color: var(--ok);
+  background: rgba(159, 216, 168, 0.08);
+}
+
+.muted {
+  color: var(--bone-dim);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

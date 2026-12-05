@@ -1,0 +1,43 @@
+# The Fridge Wars service block, exactly as it should appear under `services:` in docker-compose.yml, plus the
+# named volume to add under the file's top-level `volumes:`. The block is now in docker-compose.yml, where a few
+# lines differ (LLM_PROVIDER comes from .env there). That file, not this one, was built and run on 5 December 2026.
+#
+# It starts on the practice model (LLM_PROVIDER fake: free, no key needed); the real model is a deliberate edit.
+# Values come from .env by name only. Four settings are fixed here because inside Compose they must differ from a
+# local run: the bind address (every interface inside the container), the port, the data folder (the volume) and
+# the gateway's address on the Compose network. The gateway service is assumed to be called `gateway` on port 8300;
+# it reaches this service as http://kitchen:8302, so its KITCHEN_URL must say that inside Compose.
+# LOG_DIR and KITCHEN_FAKE_SCRIPT are left out on purpose: logs go to the console (docker compose logs kitchen),
+# and the scripted practice model is for developer tests only.
+
+services:
+  kitchen:
+    build:
+      context: ./games/kitchen
+    environment:
+      LLM_PROVIDER: fake                                 # the practice model; set openai here for the real model
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?set INTERNAL_SECRET in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}                    # needed only with LLM_PROVIDER openai
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-}                  # empty means the service's default
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-}
+      KITCHEN_JOB_TIMEOUT_S: ${KITCHEN_JOB_TIMEOUT_S:-}
+      KITCHEN_MAX_PARALLEL_JOBS: ${KITCHEN_MAX_PARALLEL_JOBS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}                      # an empty level would stop the service at start
+      KITCHEN_HOST: 0.0.0.0
+      KITCHEN_PORT: "8302"
+      KITCHEN_DATA_DIR: /data
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+    volumes:
+      - kitchen-data:/data
+    ports:
+      - "127.0.0.1:8302:8302"   # 127.0.0.1 only, like every port in this file; the gateway uses the Compose network
+    depends_on:
+      gateway:
+        condition: service_started
+        required: false         # finished rounds wait in the kitchen's outbox until the gateway answers
+    restart: unless-stopped
+
+volumes:
+  kitchen-data:

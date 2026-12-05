@@ -1,0 +1,207 @@
+{
+  "id": "ada",
+  "name": "Ada Finn",
+  "role": "the housemaid",
+  "note": "19, timid, notices everything. A black dress to mid-calf, a white apron and a white starched cap, her dark brown hair drawn back under it into a low bun; a head shorter and much slighter than the butler. Differences from Graves: docs/midnight-mansion/PHASE5.md section 7.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.42,
+    "muscle": 0.32,
+    "weight": 0.38,
+    "proportions": 0.55,
+    "height": 0.55,
+    "cupsize": 0.4,
+    "firmness": 0.6,
+    "race": {"caucasian": 0.9, "african": 0.04, "asian": 0.06}
+  },
+  "rig": "game_engine",
+  "skin": "skins/young_caucasian_female/young_caucasian_female.mhmat",
+  "eyes": "eyes/low-poly/low-poly.mhclo",
+  "eyebrows": "eyebrows/eyebrow001/eyebrow001.mhclo",
+  "eyelashes": "eyelashes/eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth/teeth_base/teeth_base.mhclo",
+  "tongue": "tongue/tongue01/tongue01.mhclo",
+  "hair": "hair/ponytail01/ponytail01.mhclo",
+  "clothes": ["clothes/female_elegantsuit01/female_elegantsuit01.mhclo", "clothes/shoes03/shoes03.mhclo"],
+  "targets": [{"target": "measure-shoulder-dist-decr", "value": 1.0}],
+  "tints": {
+    "elegantsuit": {"multiply": [0.075, 0.07, 0.075]},
+    "shoes03": {"multiply": [0.22, 0.22, 0.22]},
+    "low-poly": {"saturation": 0.45},
+    "ponytail01": {"grey": 1.0, "multiply": [0.78, 0.56, 0.4]}
+  },
+  "skin_paint": {
+    "size": 2048,
+    "hair": ["ponytail"],
+    "brows": {
+      "colour": [0.12, 0.08, 0.06],
+      "strength": 0.8,
+      "gain": 1.3,
+      "density_blur": 3.5,
+      "core": [0.12, 0.5],
+      "inner": [0.04, 0.02],
+      "reach": 0.003,
+      "blur": 0.0004
+    },
+    "lashes": {"colour": [0.05, 0.04, 0.035], "strength": 0.6, "gain": 1.6, "density_blur": 2.0, "reach": 0.004, "blur": 0.0004},
+    "hair_fade": {"fade": 0.012, "front": 0.03, "band": 0.015},
+    "hair_shadow": {"colour": [0.24, 0.17, 0.13], "strength": 0.8, "reach": 0.015, "blur": 0.007},
+    "socket_desaturate": 0.12,
+    "socket_radius": [0.02, 0.036],
+    "stockings": {"top": 0.68, "colour": [0.03, 0.028, 0.03]}
+  },
+  "eye_colour": "brown",
+  "costume": {
+    "garment": "elegantsuit",
+    "kind": "maid",
+    "hem": 0.5,
+    "cone": {"from": 0.12, "hem": [0.32, 0.33]},
+    "thigh_share": 0.95,
+    "ramp": 0.15,
+    "side_blend": 0.12,
+    "trim": {"collar": 0.045, "cuff": 0.07},
+    "apron": {
+      "width": 0.34,
+      "spread": 0.04,
+      "above_hem": 0.09,
+      "offset": 0.012,
+      "bib": 0.3,
+      "bib_width": 0.2,
+      "band": 0.035,
+      "band_lift": 0.06
+    },
+    "cap": {
+      "on": "ponytail",
+      "back": 0.02,
+      "lift": 0.004,
+      "radius": 0.062,
+      "dome": 44,
+      "tilt": 26,
+      "frill": 0.017,
+      "pleat": 0.004,
+      "lace_repeat": 8
+    },
+    "hair": {
+      "bun": {
+        "z": -0.115,
+        "radius": [0.042, 0.03, 0.034],
+        "embed": 0.012,
+        "reach": 115,
+        "coil": 0.05,
+        "uv": [0.13, 0.76, 0.245, 0.87]
+      }
+    },
+    "shoulders": {"gap": 0.008, "fade": 0.07, "from_x": 0.07},
+    "bodice": {"gap": 0.006, "fade": 0.03}
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "smooth": {"sigma": 2.5},
+      "calm": [
+        {"scale": 0.5, "bones": ["spine_01", "spine_02", "spine_03", "neck_01", "head"]},
+        {
+          "scale": 0.15,
+          "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+        }
+      ],
+      "clasp": {"height": 0.17, "gap": 0.06, "clearance": 0.06, "twist": 50, "pole": [1.0, 0.25, -0.1]},
+      "file": "18_08",
+      "range": [70, 250],
+      "centre": true,
+      "loop_blend": 20,
+      "hands": {"curl": [25, 35, 25], "thumb": [10, 15, 10]}
+    },
+    {
+      "name": "listen",
+      "smooth": {"sigma": 2.5},
+      "calm": [
+        {"scale": 0.6, "bones": ["spine_01", "spine_02", "spine_03", "neck_01", "head"]},
+        {
+          "scale": 0.15,
+          "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+        }
+      ],
+      "clasp": {"height": 0.17, "gap": 0.06, "clearance": 0.06, "twist": 50, "pole": [1.0, 0.25, -0.1]},
+      "file": "18_08",
+      "range": [120, 290],
+      "centre": true,
+      "loop_blend": 20,
+      "hands": {"curl": [25, 35, 25], "thumb": [10, 15, 10]}
+    },
+    {
+      "name": "talk",
+      "smooth": {"sigma": 2.5},
+      "calm": [
+        {"scale": 0.7, "bones": ["spine_01", "spine_02", "spine_03", "neck_01", "head"]},
+        {
+          "scale": 0.1,
+          "about": "idle",
+          "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+        }
+      ],
+      "clasp": {"height": 0.17, "gap": 0.06, "clearance": 0.06, "twist": 50, "pole": [1.0, 0.25, -0.1]},
+      "file": "18_08",
+      "range": [360, 520],
+      "centre": true,
+      "loop_blend": 15,
+      "hands": {"curl": [22, 30, 22], "thumb": [10, 15, 10]}
+    },
+    {
+      "name": "walk",
+      "smooth": [
+        {
+          "sigma": 2.0,
+          "root": false,
+          "bones": [
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "head",
+            "clavicle_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "clavicle_r",
+            "upperarm_r",
+            "lowerarm_r",
+            "hand_r"
+          ]
+        },
+        {"sigma": 1.0, "root": "rotation", "bones": ["pelvis"]}
+      ],
+      "calm": {
+        "scale": 0.6,
+        "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+      },
+      "arms": {"turn_in": 8, "bend": 10, "twist": 20},
+      "file": "07_04",
+      "cycle": "left_foot",
+      "in_place": true,
+      "lock_feet": {"crouch": 0.025, "straightest": 0.965},
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "turn_left",
+      "smooth": {"sigma": 1.5},
+      "file": "16_17",
+      "range": [30, 130],
+      "in_place": "pin",
+      "heading": "lock",
+      "heading_window": 5,
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "turn_right",
+      "smooth": {"sigma": 1.5},
+      "file": "16_19",
+      "range": [30, 103],
+      "in_place": "pin",
+      "heading": "lock",
+      "heading_window": 5,
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    }
+  ],
+  "neutral_reference": {"file": "18_08", "range": [120, 200]}
+}

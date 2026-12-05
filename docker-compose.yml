@@ -1,0 +1,253 @@
+# AI Arcade, developer build: the whole system with one command.
+#
+#   docker compose up --build        then open http://localhost:3100
+#
+# Services: the page (web, port 3100), the gateway (8300), the three games (mystery 8301, kitchen 8302, quiz 8303),
+# PostgreSQL, Redis and a test mailbox (Mailpit, http://127.0.0.1:8025) that receives the password-reset mail.
+#
+# Settings come from the .env file beside this file, by name only (copy .env.example to .env and fill it in); no
+# value is written here except the addresses, ports and folders that must differ inside Compose from a local run.
+# Three names must be set or Compose refuses to start, because they are secrets and no default may be written
+# here: POSTGRES_PASSWORD, JWT_SECRET and INTERNAL_SECRET (scripts/setup.ps1 and scripts/setup.sh fill them
+# with random values when they create .env). With LLM_PROVIDER=fake (or empty) every game runs on its practice
+# model and needs no key; OPENAI_MODEL and OPENAI_API_KEY matter only when LLM_PROVIDER=openai.
+#
+# Every port is published on 127.0.0.1 only, so nothing is reachable from the network. No container is privileged,
+# none uses the host's network, and nothing outside the repository (the Docker socket included) is mounted: data
+# lives in named volumes.
+#
+# Built and run on 5 December 2026 with Docker Compose v5.8.1 (Docker Desktop 4.101 on Windows 11, WSL 2): all five
+# images built, all nine services came up with LLM_PROVIDER=fake and every health check passed (caddy has none).
+# Not run on Linux or macOS. This file needs Docker Compose 2.20 or newer (`required: false` under
+# depends_on, and additional_contexts and dockerfile_inline under build).
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-arcade}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-arcade}
+    ports:
+      - "127.0.0.1:5433:5432"   # 5433 on the host: a local PostgreSQL install may already own 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025"   # SMTP
+      - "127.0.0.1:8025:8025"   # web inbox: http://127.0.0.1:8025
+    restart: unless-stopped
+
+  # ---------- Gateway: accounts, sessions, rate limits, forwarding to the games ----------
+  # Fixed here because inside Compose they must differ from a local run: the bind address and port, the database
+  # and Redis addresses (the postgres and redis services above), the mail server (the mailpit service above, which
+  # takes no sign-in and no STARTTLS, so SMTP_USER and SMTP_PASSWORD are not passed) and the three games' addresses.
+  # LOG_DIR is left out on purpose: logs go to the console (docker compose logs gateway).
+  gateway:
+    build:
+      context: ./gateway
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?set INTERNAL_SECRET in .env}
+      # Built from the same three settings the postgres service uses, so those three may contain only letters,
+      # digits, hyphens and underscores (other characters, such as @ : / ? # or %, would change the address).
+      DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-arcade}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-arcade}"
+      REDIS_URL: redis://redis:6379/0
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}              # an empty value would stop the gateway at start
+      # The gateway believes X-Forwarded-For only from the exact addresses listed here. The web container's address
+      # is given by Docker and is not known in advance, so inside Compose the gateway sees the web container as the
+      # caller of every request unless a fixed address is set up and listed in .env.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      # The page as this file publishes it, plus any further origins from .env (for example an HTTPS proxy in front).
+      ALLOWED_ORIGINS: "http://localhost:3100,http://127.0.0.1:3100,https://localhost:3443,${ALLOWED_ORIGINS:-}"
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3100}   # the address put in password-reset links
+      DAILY_TOKEN_BUDGET: ${DAILY_TOKEN_BUDGET:-200000}  # the gateway's own default when .env leaves it empty
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}                      # an empty level would stop the service at start
+      SMTP_FROM: "${SMTP_FROM:-AI Arcade <no-reply@arcade.localhost>}"
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_STARTTLS: "false"
+      GATEWAY_HOST: 0.0.0.0
+      GATEWAY_PORT: "8300"
+      MYSTERY_URL: http://mystery:8301
+      KITCHEN_URL: http://kitchen:8302
+      QUIZ_URL: http://quiz:8303
+    ports:
+      - "127.0.0.1:8300:8300"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  # ---------- Midnight Mansion (LangGraph): the block from games/mystery/compose-entry.yml ----------
+  # The house plan the service shares with the 3D client (shared/mansion/layout.json) is outside games/mystery,
+  # so it comes in as the named build context `shared`; games/mystery/Dockerfile copies it from there.
+  mystery:
+    build:
+      context: ./games/mystery
+      additional_contexts:
+        shared: ./shared
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}                # the practice model unless .env says openai
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?set INTERNAL_SECRET in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}                    # needed only with LLM_PROVIDER openai
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-}                  # empty means the service's default
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-}
+      GAME_TOKEN_BUDGET: ${GAME_TOKEN_BUDGET:-}
+      MYSTERY_PLAYABLE_ROOMS: ${MYSTERY_PLAYABLE_ROOMS:-library,study}
+      MYSTERY_REQUIRED_SUSPECTS: ${MYSTERY_REQUIRED_SUSPECTS:-graves,ada,vivienne}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}                      # an empty level would stop the service at start
+      MYSTERY_HOST: 0.0.0.0
+      MYSTERY_PORT: "8301"
+      MYSTERY_DATA_DIR: /data
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+    volumes:
+      - mystery-data:/data
+    ports:
+      - "127.0.0.1:8301:8301"   # 127.0.0.1 only, like every port in this file; the gateway uses the Compose network
+    depends_on:
+      gateway:
+        condition: service_started
+        required: false         # results wait in the service's outbox until the gateway answers
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # ---------- Fridge Wars (CrewAI): the block from games/kitchen/compose-entry.yml ----------
+  kitchen:
+    build:
+      context: ./games/kitchen
+    environment:
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?set INTERNAL_SECRET in .env}
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}                    # empty means the practice model
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-unset-model}   # only used when LLM_PROVIDER=openai
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-}                  # empty means the service's default
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-}
+      KITCHEN_JOB_TIMEOUT_S: ${KITCHEN_JOB_TIMEOUT_S:-}
+      KITCHEN_MAX_PARALLEL_JOBS: ${KITCHEN_MAX_PARALLEL_JOBS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}                      # an empty level would stop the service at start
+      KITCHEN_HOST: 0.0.0.0
+      KITCHEN_PORT: "8302"
+      KITCHEN_DATA_DIR: /data
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+    volumes:
+      - kitchen-data:/data
+    ports:
+      - "127.0.0.1:8302:8302"   # 127.0.0.1 only, like every port in this file; the gateway uses the Compose network
+    depends_on:
+      gateway:
+        condition: service_started
+        required: false         # finished rounds wait in the kitchen's outbox until the gateway answers
+    restart: unless-stopped
+
+  # ---------- Quiz Showdown (Google ADK): the block from games/quiz/compose-entry.yml ----------
+  quiz:
+    build:
+      context: ./games/quiz
+    environment:
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?set INTERNAL_SECRET in .env}
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}                    # anything but openai means the practice models
+      QUIZ_AGENTS_LIVE: ${QUIZ_AGENTS_LIVE:-false}       # real agent calls only when true
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-unset-model}   # only used when LLM_PROVIDER=openai
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-}                  # empty means the service's default
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}                      # an empty level would stop the service at start
+      QUIZ_HOST: 0.0.0.0
+      QUIZ_PORT: "8303"
+      QUIZ_DATA_DIR: /srv/var/quiz/data
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+    volumes:
+      - quiz-data:/srv/var/quiz                         # the games, the results outbox, the answer keys, the ledgers
+    ports:
+      - "127.0.0.1:8303:8303"   # 127.0.0.1 only, like every port in this file; the gateway uses the Compose network
+    depends_on:
+      gateway:
+        condition: service_started
+        required: false         # finished games wait in the quiz service's outbox until the gateway answers
+    restart: unless-stopped
+
+  # ---------- The page (Nuxt 4) ----------
+  # The browser talks only to this service; its server forwards /api/... to the gateway over the Compose network
+  # (NUXT_GATEWAY_URL). The build also needs one file from the gateway's folder, the common-password list the
+  # sign-up form shares with the gateway, which the named build context `gateway_rules` provides (see web/Dockerfile).
+  web:
+    build:
+      context: ./web
+      additional_contexts:
+        gateway_rules: ./gateway/app/rules
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3100"
+      NUXT_GATEWAY_URL: http://gateway:8300
+      NUXT_TRUST_PROXY: ${NUXT_TRUST_PROXY:-false}       # true only behind a reverse proxy of our own
+    ports:
+      - "127.0.0.1:3100:3100"   # the page: http://localhost:3100
+    depends_on:
+      gateway:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  # ---------- HTTPS in front of the page (brief section 4.4) ----------
+  # Caddy pinned to 2.11.9, the first release after the advisories fixed in 2.11.8; only reverse_proxy is used
+  # (see Caddyfile). https://localhost:3443 is the page over TLS with a certificate from Caddy's local authority;
+  # http://localhost:3080 only redirects to it. Set NUXT_TRUST_PROXY=true in .env when the page is used through it.
+  caddy:
+    image: caddy:2.11.9
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    ports:
+      - "127.0.0.1:3443:3443"
+      - "127.0.0.1:3080:3080"
+    depends_on:
+      web:
+        condition: service_started
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy-data:
+  mystery-data:
+  kitchen-data:
+  quiz-data:

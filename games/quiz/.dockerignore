@@ -1,0 +1,11 @@
+# Only requirements.txt and app/ go into the image.
+.venv/
+**/__pycache__/
+**/*.pyc
+tests/
+tools/
+pytest.ini
+.pytest_cache/
+requirements.in
+Dockerfile
+compose-entry.yml

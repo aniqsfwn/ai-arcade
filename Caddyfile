@@ -1,0 +1,23 @@
+# HTTPS in front of the web app (brief section 4.4).
+#
+# Caddy is used for one thing only: reverse_proxy. No file_server, rewrite, file matcher or php_fastcgi, which are
+# the features named in the advisories fixed up to 2.11.8; the image is pinned to 2.11.9 in docker-compose.yml.
+# The certificate comes from Caddy's own local authority (tls internal), so a browser shows a warning until that
+# authority is trusted on the machine. Plain HTTP on 3080 only redirects to HTTPS.
+#
+# Status on 5 December 2026: run once in Docker Compose. https://localhost:3443 answered 200 with the HSTS header and
+# http://localhost:3080 answered 301 to it; the client skipped certificate verification (SECURITY.md, section 2).
+
+{
+	admin off
+}
+
+https://localhost:3443 {
+	tls internal
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy web:3100
+}
+
+http://localhost:3080 {
+	redir https://localhost:3443{uri} permanent
+}

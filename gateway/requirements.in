@@ -1,0 +1,12 @@
+# Gateway: accounts, sessions, rate limits, forwarding to the game services
+fastapi
+uvicorn[standard]
+sqlalchemy>=2.0
+psycopg[binary]
+argon2-cffi
+pyjwt
+email-validator
+redis
+httpx
+pydantic-settings
+python-dotenv

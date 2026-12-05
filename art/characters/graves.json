@@ -1,0 +1,182 @@
+{
+  "id": "graves",
+  "name": "Arthur Graves",
+  "role": "the butler",
+  "note": "58, formal, loyal; black tailcoat with brass buttons. Heavy brow, straight back, slightly stout.",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.755,
+    "muscle": 0.45,
+    "weight": 0.58,
+    "proportions": 0.6,
+    "height": 0.52,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {"caucasian": 0.92, "african": 0.04, "asian": 0.04}
+  },
+  "rig": "game_engine",
+  "skin": "skins/old_caucasian_male/old_caucasian_male.mhmat",
+  "eyes": "eyes/low-poly/low-poly.mhclo",
+  "eyebrows": "eyebrows/eyebrow007/eyebrow007.mhclo",
+  "eyelashes": "eyelashes/eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth/teeth_base/teeth_base.mhclo",
+  "tongue": "tongue/tongue01/tongue01.mhclo",
+  "hair": "hair/short02/short02.mhclo",
+  "clothes": ["clothes/male_elegantsuit01/male_elegantsuit01.mhclo", "clothes/shoes04/shoes04.mhclo"],
+  "targets": [],
+  "tints": {
+    "elegantsuit": {"multiply": [0.24, 0.24, 0.27]},
+    "short02": {"grey": 1.35},
+    "shoes04": {"darken": {"box": [0.7, 0.58, 1.0, 1.0], "above": 0.3, "to": 0.06}}
+  },
+  "skin_paint": {
+    "size": 2048,
+    "brows": {
+      "colour": [0.3, 0.28, 0.27],
+      "strength": 0.8,
+      "gain": 1.4,
+      "density_blur": 4.5,
+      "core": [0.1, 0.45],
+      "inner": [0.05, 0.02],
+      "reach": 0.003,
+      "blur": 0.0005
+    },
+    "lashes": {"colour": [0.16, 0.14, 0.13], "strength": 0.6, "gain": 1.6, "density_blur": 2.0, "reach": 0.004, "blur": 0.0004},
+    "hair_fade": {"fade": 0.012, "front": 0.03, "band": 0.015},
+    "hair_shadow": {"colour": [0.38, 0.37, 0.37], "strength": 0.9, "reach": 0.015, "blur": 0.007},
+    "socket_desaturate": 0.22,
+    "socket_radius": [0.02, 0.038]
+  },
+  "eye_colour": "grey",
+  "costume": {
+    "garment": "elegantsuit",
+    "remove_bumps": [{"at": [0.0, 1.093], "radius": 0.016}],
+    "front": {"waist": 1.0, "hip": 0.84, "level_to": 50, "down_to": 102},
+    "tails": {
+      "from_theta": 100,
+      "hem_below": 0.875,
+      "bottom": 0.54,
+      "rows": 10,
+      "taper": 0.72,
+      "vent": [0.006, 0.035],
+      "clearance": [0.012, 0.035],
+      "fall_in": 0.02,
+      "thigh_share": 0.6
+    },
+    "shirt": [0.93, 0.91, 0.86],
+    "tie": [0.03, 0.03, 0.035],
+    "waistcoat": {
+      "v_bottom": 1.22,
+      "colour": [0.22, 0.21, 0.205],
+      "stripe_gain": 1.45,
+      "stripe_pitch": 0.008,
+      "neck_above_v": 0.07,
+      "neck_slope": 1.6,
+      "open_top": 0.018,
+      "open_bottom": 0.075,
+      "button_radius": 0.0045,
+      "button_pitch": 0.045
+    },
+    "buttons": {"front_rows": [0.035, 0.105, 0.175], "inset": 0.03, "missing": [1, -1], "back_x": [-0.05, 0.05], "back_z": 0.995}
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "smooth": {"sigma": 2.5},
+      "calm": {"scale": 0.5, "bones": ["spine_01", "spine_02", "spine_03", "neck_01", "head"]},
+      "arms": {"turn_in": 12, "bend": 8, "twist": 20},
+      "file": "18_08",
+      "range": [70, 250],
+      "centre": true,
+      "loop_blend": 20,
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "listen",
+      "smooth": {"sigma": 2.5},
+      "calm": {"scale": 0.6, "bones": ["spine_01", "spine_02", "spine_03", "neck_01", "head"]},
+      "arms": {"turn_in": 12, "bend": 8, "twist": 20},
+      "file": "18_08",
+      "range": [120, 290],
+      "centre": true,
+      "loop_blend": 20,
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "walk",
+      "smooth": [
+        {
+          "sigma": 2.0,
+          "root": false,
+          "bones": [
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "head",
+            "clavicle_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "clavicle_r",
+            "upperarm_r",
+            "lowerarm_r",
+            "hand_r"
+          ]
+        },
+        {"sigma": 1.0, "root": "rotation", "bones": ["pelvis"]}
+      ],
+      "file": "07_04",
+      "cycle": "left_foot",
+      "in_place": true,
+      "lock_feet": {"crouch": 0.025, "straightest": 0.965},
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "talk",
+      "smooth": {"sigma": 2.5},
+      "calm": {
+        "scale": 0.3,
+        "about": "idle",
+        "bones": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"]
+      },
+      "arms": {"turn_in": 12, "bend": 8, "twist": 20},
+      "file": "18_08",
+      "range": [360, 520],
+      "centre": true,
+      "loop_blend": 15,
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "turn_left",
+      "smooth": {"sigma": 1.5},
+      "file": "16_17",
+      "range": [30, 130],
+      "in_place": "pin",
+      "heading": "lock",
+      "heading_window": 5,
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "turn_right",
+      "smooth": {"sigma": 1.5},
+      "file": "16_19",
+      "range": [30, 103],
+      "in_place": "pin",
+      "heading": "lock",
+      "heading_window": 5,
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    },
+    {
+      "name": "reach",
+      "smooth": {"sigma": 1.5},
+      "file": "69_73",
+      "range": [50, 140],
+      "in_place": "pin",
+      "heading": "lock",
+      "heading_window": 15,
+      "hands": {"curl": [12, 18, 12], "thumb": [6, 10, 8]}
+    }
+  ],
+  "neutral_reference": {"file": "18_08", "range": [120, 200]}
+}

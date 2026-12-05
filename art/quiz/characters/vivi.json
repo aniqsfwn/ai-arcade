@@ -1,0 +1,518 @@
+{
+  "id": "vivi",
+  "name": "Vivi Volt",
+  "role": "host",
+  "note": "30s, charismatic presenter. Tall, sharp shoulders, tapered suit. Platinum sculpted bob swept to one side, strong brows, bright smile. Electric-blue tailored suit with gold trims, white shirt, headset mic, polished shoes. Differences from Pip are planned in ART_DIRECTION.md section 3.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.58,
+    "muscle": 0.5,
+    "weight": 0.42,
+    "proportions": 0.7,
+    "height": 0.6,
+    "cupsize": 0.45,
+    "firmness": 0.6,
+    "race": {
+      "caucasian": 0.2,
+      "african": 0.6,
+      "asian": 0.2
+    }
+  },
+  "targets": [],
+  "neck_cut": 0.3,
+  "neck_gap": 0.005,
+  "look": {
+    "skin": [
+      0.62,
+      0.42,
+      0.31
+    ],
+    "iris": [
+      0.46,
+      0.3,
+      0.13
+    ],
+    "brows": [
+      0.34,
+      0.23,
+      0.17
+    ],
+    "lips": [
+      0.64,
+      0.25,
+      0.33
+    ],
+    "liner": [
+      0.05,
+      0.035,
+      0.035
+    ],
+    "teeth": [
+      0.98,
+      0.97,
+      0.95
+    ],
+    "skin_roughness": 0.7,
+    "lash_wing": {
+      "from": 0.55,
+      "deg": 22.0
+    }
+  },
+  "head": {
+    "lift": -0.008,
+    "ears": false,
+    "cranium": {
+      "r": [
+        0.087,
+        0.1,
+        0.1
+      ]
+    },
+    "face": {
+      "r": [
+        0.07,
+        0.066,
+        0.06
+      ]
+    },
+    "jaw": {
+      "r": [
+        0.054,
+        0.06,
+        0.049
+      ]
+    },
+    "chin_box": {
+      "half": [
+        0.014,
+        0.011,
+        0.011
+      ]
+    },
+    "eye": {
+      "c": [
+        0.033,
+        -0.07,
+        0.064
+      ],
+      "R": 0.017
+    },
+    "lids": {
+      "upper": {
+        "edge": 31.0
+      },
+      "lower": {
+        "edge": -30.0
+      }
+    },
+    "brow": {
+      "points": [
+        [
+          -0.017,
+          0.0285
+        ],
+        [
+          -0.004,
+          0.0305
+        ],
+        [
+          0.01,
+          0.0335
+        ],
+        [
+          0.023,
+          0.0285
+        ]
+      ],
+      "width": 0.0078,
+      "thick": 0.0029,
+      "taper": 0.4
+    },
+    "mouth": {
+      "width": 0.029,
+      "upper_lip": {
+        "r": [
+          0.025,
+          0.0074,
+          0.0066
+        ]
+      },
+      "lower_lip": {
+        "r": [
+          0.0225,
+          0.0081,
+          0.0076
+        ]
+      },
+      "cavity": {
+        "r": [
+          0.028,
+          0.025,
+          0.017
+        ]
+      },
+      "smile": 3.2
+    },
+    "teeth": {
+      "upper": {
+        "half_width": 0.0245
+      },
+      "lower": {
+        "half_width": 0.018
+      }
+    },
+    "neck": {
+      "taper": 0.8
+    },
+    "cheek_pads": null
+  },
+  "clothes": [
+    "clothes/male_elegantsuit01/male_elegantsuit01.mhclo",
+    "clothes/shoes04/shoes04.mhclo"
+  ],
+  "outfit": {
+    "elegantsuit01": {
+      "colour": [
+        0.08,
+        0.3,
+        0.95
+      ],
+      "shirt": [
+        0.97,
+        0.97,
+        0.95
+      ],
+      "trim": [
+        0.95,
+        0.72,
+        0.22
+      ],
+      "shoes": [
+        0.05,
+        0.05,
+        0.06
+      ],
+      "roughness": 0.88,
+      "patches": [
+        [
+          180,
+          28,
+          175,
+          26,
+          0,
+          200
+        ]
+      ],
+      "tris": 6000,
+      "shirt_island": [
+        0.41,
+        0.95
+      ],
+      "tailor": {
+        "waist_z": 1.08,
+        "waist": [
+          0.1,
+          0.05
+        ],
+        "flare": [
+          0.14,
+          0.08
+        ],
+        "shoulder_z": 1.43,
+        "shoulder": [
+          0.01,
+          0.008
+        ]
+      }
+    },
+    "shoes04": {
+      "flat": true,
+      "colour": [
+        0.05,
+        0.05,
+        0.06
+      ],
+      "sole": [
+        0.95,
+        0.72,
+        0.22
+      ],
+      "sole_height": 0.012,
+      "tris": 1500
+    }
+  },
+  "headset": {
+    "ear_c": [
+      0.116,
+      -0.008,
+      0.03
+    ],
+    "boom": [
+      [
+        0.114,
+        -0.018,
+        0.026
+      ],
+      [
+        0.1,
+        -0.06,
+        0.006
+      ],
+      [
+        0.075,
+        -0.095,
+        -0.01
+      ],
+      [
+        0.048,
+        -0.105,
+        -0.015
+      ]
+    ],
+    "colour": [
+      0.1,
+      0.1,
+      0.12
+    ],
+    "accent": [
+      0.95,
+      0.72,
+      0.22
+    ],
+    "ear_r": [
+      0.0045,
+      0.009,
+      0.011
+    ]
+  },
+  "head_scale": 1.06,
+  "skin_tris": 7500,
+  "hair": {
+    "colour": [
+      0.88,
+      0.8,
+      0.66
+    ],
+    "highlight": [
+      0.98,
+      0.94,
+      0.84
+    ],
+    "roughness": 0.7,
+    "thickness": [
+      0.004,
+      0.012
+    ],
+    "ramp": 0.04,
+    "hairline": [
+      [
+        0,
+        0.135
+      ],
+      [
+        35,
+        0.118
+      ],
+      [
+        70,
+        0.09
+      ],
+      [
+        100,
+        0.06
+      ],
+      [
+        125,
+        0.025
+      ],
+      [
+        150,
+        0.0
+      ],
+      [
+        180,
+        -0.012
+      ]
+    ],
+    "step": 0.0012,
+    "tris": 4400,
+    "seed": 4,
+    "blend": 0.007,
+    "edge_k": 0.008,
+    "sheen": 0.3,
+    "crevice": 0.3,
+    "valley": 0.007,
+    "petals": {
+      "pole_tilt": 10,
+      "root_phi": 5,
+      "radius": 0.034,
+      "flat": 2.4,
+      "peak": 0.5,
+      "root": 0.5,
+      "taper": 0.5,
+      "bend": 0.9,
+      "curl": 0,
+      "curl_lift": 0.0,
+      "sink": 0.55,
+      "tip": 0.004,
+      "points": 13,
+      "sweep": 12,
+      "items": [
+        {
+          "theta": -34,
+          "sweep": 60,
+          "over": 8,
+          "radius": 0.05,
+          "taper": 0.7,
+          "tip": 0.004,
+          "flat": 2.3
+        },
+        {
+          "theta": -8,
+          "sweep": 44,
+          "over": 7,
+          "radius": 0.03,
+          "taper": 0.8,
+          "tip": 0.003,
+          "rise": 0.004
+        },
+        {
+          "theta": 16,
+          "sweep": 36,
+          "over": 5,
+          "radius": 0.026,
+          "taper": 0.8,
+          "tip": 0.003,
+          "rise": 0.003
+        },
+        {
+          "theta": 58,
+          "over": 40,
+          "rise": 0.008
+        },
+        {
+          "theta": 88,
+          "over": 46,
+          "rise": 0.008
+        },
+        {
+          "theta": 118,
+          "over": 44,
+          "rise": 0.008
+        },
+        {
+          "theta": 148,
+          "over": 40,
+          "rise": 0.008
+        },
+        {
+          "theta": 178,
+          "over": 38,
+          "rise": 0.008
+        },
+        {
+          "theta": -152,
+          "over": 40,
+          "rise": 0.008
+        },
+        {
+          "theta": -122,
+          "over": 44,
+          "rise": 0.008
+        },
+        {
+          "theta": -92,
+          "over": 46,
+          "rise": 0.008
+        },
+        {
+          "theta": -64,
+          "over": 40,
+          "rise": 0.008
+        }
+      ],
+      "grooves": [
+        {
+          "theta": 70
+        },
+        {
+          "theta": 130
+        },
+        {
+          "theta": -170
+        },
+        {
+          "theta": -110
+        },
+        {
+          "theta": 0,
+          "sweep": 45
+        },
+        {
+          "theta": 160
+        },
+        {
+          "theta": -145
+        },
+        {
+          "theta": 105
+        },
+        {
+          "theta": -80
+        }
+      ]
+    },
+    "root": {
+      "tint": [
+        0.8,
+        0.72,
+        0.64
+      ],
+      "mix": 0.55,
+      "length": 0.08
+    },
+    "hem": {
+      "line": [
+        [
+          0,
+          0.0
+        ],
+        [
+          40,
+          -0.004
+        ],
+        [
+          70,
+          -0.012
+        ],
+        [
+          100,
+          -0.014
+        ],
+        [
+          140,
+          -0.006
+        ],
+        [
+          180,
+          0.0
+        ]
+      ],
+      "k": 0.007,
+      "tilt": 0.35,
+      "radius": 0.1
+    }
+  },
+  "neck_keep": 0.06,
+  "expression_overrides": {
+    "neutral": {
+      "mouthSmileLeft": 0.2,
+      "mouthSmileRight": 0.2,
+      "cheekSquintLeft": 0.05,
+      "cheekSquintRight": 0.05
+    }
+  },
+  "neck_keep_back": 0.015,
+  "walk": {"frames": 26, "step": 0.74, "swing": 15, "bob": 0.011, "nod": 2.5, "lift": 0.085, "elbow": 10},
+  "note_walk": "Walk-on (art/quiz/walk.py): cycle frames at 24 fps by personality (the nervous rookie 24, the presenter 26, the calm professor 30), step as a fraction of leg length, arm swing, hip bob and nod as fractions of height or degrees (starting values, tuned by eye in the pictures)."
+}

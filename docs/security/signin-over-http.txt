@@ -1,0 +1,60 @@
+# tcpdump on the page container, TCP port 3100 (requests only), 5 December 2026.
+# A throwaway test account is created and signed in over http://localhost:3100: the email and the password are readable.
+# The third request is the same sign-in made over https://localhost:3443, after Caddy has ended TLS and passed it on
+# to the page inside Docker's private network (Via: 1.1 Caddy): that inner hop is plain HTTP on the same host.
+# Bytes that are not printable are shown as dots. The account existed only in a test database that was deleted.
+
+listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+12:11:13.918518 IP 172.18.0.1.36908 > 172.18.0.9.3100: Flags [P.], seq 4263211674:4263211918, ack 1702078963, win 126, options [nop,nop,TS val 2650643667 ecr 139833633], length 244
+E..(;.@.@..........	.,....r.es.....~YI.....
+.....U.!POST /api/auth/register HTTP/1.1
+Host: localhost:3100
+Accept: */*
+Accept-Encoding: gzip, deflate
+Connection: keep-alive
+User-Agent: python-httpx/0.29.0
+origin: http://localhost:3100
+Content-Length: 152
+Content-Type: application/json
+
+
+12:11:13.918572 IP 172.18.0.1.36908 > 172.18.0.9.3100: Flags [P.], seq 244:396, ack 1, win 126, options [nop,nop,TS val 2650643667 ecr 139833634], length 152
+E...;.@.@..........	.,....s.es.....~X......
+.....U."{"email":"capture_9d3093@example.com","username":"capture_9d3093","password":"Capture-0712332d4787-Test1","password_again":"Capture-0712332d4787-Test1"}
+12:11:17.307944 IP 172.18.0.1.36912 > 172.18.0.9.3100: Flags [P.], seq 770568872:770569112, ack 287102769, win 126, options [nop,nop,TS val 3272884539 ecr 1547018818], length 240
+E..$..@.@..........	.0..-......1...~YE.....
+..A;\5.BPOST /api/auth/login HTTP/1.1
+Host: localhost:3100
+Accept: */*
+Accept-Encoding: gzip, deflate
+Connection: keep-alive
+User-Agent: python-httpx/0.29.0
+origin: http://localhost:3100
+Content-Length: 78
+Content-Type: application/json
+
+
+12:11:17.307991 IP 172.18.0.1.36912 > 172.18.0.9.3100: Flags [P.], seq 240:318, ack 1, win 126, options [nop,nop,TS val 3272884539 ecr 1547018818], length 78
+E.....@.@..........	.0..-......1...~X......
+..A;\5.B{"email":"capture_9d3093@example.com","password":"Capture-0712332d4787-Test1"}
+12:11:20.453557 IP 172.18.0.10.50478 > 172.18.0.9.3100: Flags [P.], seq 2821771457:2821771779, ack 3867368359, win 126, options [nop,nop,TS val 3569977465 ecr 3655233503], length 322
+E..v.F@.@......
+...	.....0....[....~Y......
+...y..o.POST /api/auth/login HTTP/1.1
+Host: localhost:3443
+User-Agent: python-httpx/0.29.0
+Content-Length: 78
+Accept: */*
+Accept-Encoding: gzip, deflate
+Content-Type: application/json
+Origin: https://localhost:3443
+Via: 1.1 Caddy
+X-Forwarded-For: 172.18.0.1
+X-Forwarded-Host: localhost:3443
+X-Forwarded-Proto: https
+
+
+12:11:20.453650 IP 172.18.0.10.50478 > 172.18.0.9.3100: Flags [P.], seq 322:400, ack 1, win 126, options [nop,nop,TS val 3569977465 ecr 3655233504], length 78
+E....G@.@......
+...	.....0....[....~X......
+...y..o.{"email":"capture_9d3093@example.com","password":"Capture-0712332d4787-Test1"}

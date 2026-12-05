@@ -1,0 +1,11 @@
+{
+  "about": "The show's character lights, shared by the engine (characterLab.ts) and the Blender review renders (art/quiz/blendkit.py) so both show the same skin. Directions are in the character's frame: [forward, the character's right, up]; intensities are Babylon's (Blender suns take the same strength, the spot 4 pi times).",
+  "background": "#120B2E",
+  "ambient": { "intensity": 0.55, "sky": "#E2E8FF", "ground": "#30283C" },
+  "directional": [
+    { "name": "key", "from": [3.0, 1.8, 2.6], "intensity": 2.4, "colour": "#FFF0DE", "specular": true },
+    { "name": "fill", "from": [3.0, -2.4, 0.6], "intensity": 0.75, "colour": "#DDE6FF", "specular": false },
+    { "name": "rim", "from": [-2.5, 0.8, 1.4], "intensity": 2.0, "colour": "#2DE2FF", "specular": true }
+  ],
+  "spot": { "name": "magenta", "at": [-2.0, -2.0, 1.2], "towards": [1.0, 1.0, -0.4], "angle": 60, "exponent": 2, "intensity": 3.0, "colour": "#FF3D9A" }
+}

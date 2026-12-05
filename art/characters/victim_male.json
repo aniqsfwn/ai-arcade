@@ -1,0 +1,59 @@
+{
+  "id": "victim_male",
+  "name": "The victim (a man)",
+  "role": "Lord Edmund Hale or Augustus Hale",
+  "note": "A man in his sixties in evening dress, lying on his back where he fell.",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.78,
+    "muscle": 0.4,
+    "weight": 0.62,
+    "proportions": 0.6,
+    "height": 0.55,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {
+      "caucasian": 0.95,
+      "african": 0.025,
+      "asian": 0.025
+    }
+  },
+  "rig": "game_engine",
+  "eyes": "eyes/low-poly/low-poly.mhclo",
+  "eyelashes": "eyelashes/eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth/teeth_base/teeth_base.mhclo",
+  "tongue": "tongue/tongue01/tongue01.mhclo",
+  "skin": "skins/old_caucasian_male/old_caucasian_male.mhmat",
+  "eyebrows": "eyebrows/eyebrow002/eyebrow002.mhclo",
+  "hair": "hair/short04/short04.mhclo",
+  "clothes": [
+    "clothes/male_elegantsuit01/male_elegantsuit01.mhclo",
+    "clothes/shoes04/shoes04.mhclo"
+  ],
+  "targets": [],
+  "tints": {
+    "elegantsuit": {
+      "multiply": [
+        0.13,
+        0.12,
+        0.14
+      ]
+    },
+    "short04": {
+      "grey": 1.6
+    },
+    "human": {
+      "multiply": [
+        0.86,
+        0.86,
+        0.9
+      ]
+    }
+  },
+  "eye_colour": "grey",
+  "pose": {
+    "head_turn": 0.5,
+    "knee": 0.6,
+    "arm_out": 0.25
+  }
+}

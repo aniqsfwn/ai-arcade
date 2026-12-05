@@ -1,0 +1,62 @@
+# Builds the Player build on its own system for Windows and for Linux and attaches both to the GitHub Release of the
+# tag. It runs when a version tag (v1.0.0, v1.1.0, ...) is pushed. No model key is used or needed: the build holds
+# no key, and the player types their own at first run.
+#
+# Each job: a relocatable Python 3.12 (the kind uv installs), Node.js for building and bundling the page, then
+# player/build.py, which installs each service's locked packages into its own folder and assembles the bundle
+# (it finds node on the PATH by itself).
+name: Player build
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write   # to attach the two archives to the Release
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Relocatable Python 3.12
+        shell: bash
+        run: |
+          uv python install 3.12
+          exe="$(uv python find 3.12)"
+          echo "PY_EXE=$exe" >> "$GITHUB_ENV"
+          "$exe" -c "import sys, pathlib; print('PY_HOME=' + str(pathlib.Path(sys.base_prefix)))" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build the page
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble the Player build
+        shell: bash
+        run: |
+          "$PY_EXE" -m ensurepip --upgrade || true
+          "$PY_EXE" player/build.py --out dist --pip-install --python-home "$PY_HOME" --zip
+
+      - name: Attach to the Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/AIArcade-windows.zip
+            dist/AIArcade-linux.tar.gz
+          fail_on_unmatched_files: false
+          overwrite_files: false   # an archive already attached by hand (and tested) is kept
