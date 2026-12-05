@@ -73,7 +73,10 @@ def apply_personality(answer: dict, question: PublicQuestion, contestant: str, p
     think = low + (high - low) * (1.0 - confidence if contestant == "professor" else rng.random())
     lines = LOCK_LINES.get(contestant, {"sure": ["Locked in."], "unsure": ["Locked in."]})
     own = answer.get("line") or ""
-    line = own if own and not gives_away(own, question) else rng.choice(lines["sure" if confidence >= 0.6 else "unsure"])
+    # A stock line can contain an option's word by accident ("That one!" when an option is "One"), so the stock
+    # lines are filtered by the same rule as the model's own line.
+    stock = [text for text in lines["sure" if confidence >= 0.6 else "unsure"] if not gives_away(text, question)]
+    line = own if own and not gives_away(own, question) else rng.choice(stock or ["Locked in."])
     return {"pick": pick, "confidence": confidence, "think_s": round(think, 2), "line": line}
 
 
